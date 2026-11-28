@@ -144,7 +144,7 @@ Any fail gives fail. Otherwise any record-unresolved gives record-unresolved; ot
 python3 check.py                  # curated cases plus vectors, 122 rows
 python3 check.py --vectors        # the vector table alone
 python3 check.py --json out.json  # machine-readable results
-python3 check.py --selftest       # nine checks on the set itself
+python3 check.py --selftest       # twelve checks on the set itself
 node check.mjs                    # the same rows, second implementation
 python3 crosscheck.py             # both implementations, row by row
 python3 policy_digest.py --check  # the digest the receipts bind to
@@ -153,7 +153,7 @@ python3 make_review_packet.py     # rebuild the packet this was reviewed on
 python3 make_aer1_crosswalk.py    # refetch AER-1's vectors and rebuild the crosswalk
 ```
 
-No dependencies beyond the Python standard library, no network, no credentials. `SHA256SUMS` carries a digest for every file in this directory except itself, so a reader can check that what they run is what was reviewed. `--selftest` verifies nine things:
+No dependencies beyond the Python standard library, no network, no credentials. `SHA256SUMS` carries a digest for every file in this directory except itself, so a reader can check that what they run is what was reviewed. `--selftest` verifies twelve things:
 
 1. `expected.json` matches the checker on all eighteen curated cases;
 2. a deliberately permissive checker — content ignored, unknown folded into pass, staleness ignored, signer key and lineage unread — is caught on thirteen of the eighteen (`D03, D05, D06, D07, D08, D10, D11, D12, D13, D14, D15, D17, D18`);
@@ -163,7 +163,12 @@ No dependencies beyond the Python standard library, no network, no credentials. 
 6. adding the cited digest to D18's chain clears its unresolved verdict, so an empty-but-present citation cannot pass as a walked chain;
 7. the policy digest is recomputed from `policy.json` itself and must match the stored value, so a receipt cannot bind to a policy that nobody can reproduce;
 8. a hold names its side: a record-only case gives `record-unresolved`, a checker-only case gives `check-incomplete`, an undeclared-scope case gives `absent`, and a case with all three reports each in `unknown.record`, `unknown.absent` and `unknown.checker` while the result row stays on `record-unresolved`;
-9. all 104 vectors match the outcomes they state, with the distribution printed — a vector set that only restates the checker's output would pass this item vacuously, which is why the expectations live in the vector files and not in `expected.json`.
+9. all 104 vectors match the outcomes they state, with the distribution printed — a vector set that only restates the checker's output would pass this item vacuously, which is why the expectations live in the vector files and not in `expected.json`;
+10. the permissive checker is never *stricter* than the real one on any row, so the differential above cannot be satisfied by simply being harsh;
+11. after folding away content, staleness and key binding, the permissive checker still refuses `D09` (`fail/REVOKED`), so revocation is not a check a weak reader can drop;
+12. a refusal carrying its own caseId passes the receipt binding test and one carrying another case's caseId fails, so the receipt must name the case it accounts for.
+
+`python3 exr_audit.py --selftest` adds the same discipline pointed outward: it checks that the audit separates an openly declared unexercised check from a silently unexercised one, and that a byte comparison tells identical bytes from line-ending drift from real content drift.
 
 ## Boundaries
 

@@ -185,15 +185,17 @@ did not, so a check with zero non-pass observations is visible as
   (the script exits non-zero if that ever changes), and inside that domain it
   records 8 pass / 48 non-pass.
 - This metric is taken from `draft-he-agentproto-verifier-evidence` (EXR-1 /
-  CMP-1). Their vectors were **not** run here; only the reporting discipline was
-  adopted.
+  CMP-1). Their vectors were **not** run under our checker; the discipline was
+  adopted. Separately, their own published record *was* audited with the same
+  rule — 2 of their 4 check halves are declared unexercised, 0 silently
+  unexercised — in `EXTERNAL-SUITE-AUDIT.md` (`exr_audit.py`).
 - Exercised is not the same as *discriminating*: this table has no pre-declared
   counterfactual population per check, and it is bounded by this corpus. A
   new vector can change a count.
 
 ## Timestamps and signature
 
-`SHA256SUMS` (152 shipped files) carries two independent attestations:
+`SHA256SUMS` (158 shipped files) carries two independent attestations:
 
 - `SHA256SUMS.sig` — an SSH signature over the manifest, verifiable with
   `allowed_signers` in this directory and a stock `ssh-keygen`. It binds the

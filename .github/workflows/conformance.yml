@@ -100,6 +100,29 @@ jobs:
           path: trust/gateway-delegation-v0/exercise-matrix.json
           if-no-files-found: warn
 
+  external-audit:
+    name: foreign exercise record (exr_audit.py)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: trust/gateway-delegation-v0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: selftest
+        run: python3 exr_audit.py --selftest
+      - name: audit the recorded foreign suite
+        run: python3 exr_audit.py --file fixtures/external/he-ep00-results.json
+      - name: upload audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: external-suite-audit
+          path: trust/gateway-delegation-v0/external-suite-audit.json
+          if-no-files-found: warn
+
   sums:
     name: shipped bytes (SHA256SUMS)
     runs-on: ubuntu-latest

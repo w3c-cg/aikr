@@ -1,1 +1,27 @@
+LARRY LEWIS, AGENTIC TRUST CO-CHAIR
+APPOINTED BY:  PAOLA DI MAIO, CHAIR NOVEMBER 2026
+PROPOSED DURATION: until November 2027, can be extended, mandate can be updated within Trust 
+
+Larry covers coordination: organising the group's existing contributions, keeping the Trust KR Task Force moving, and reviewing incoming work.
+
+Affiliation as stated. Sovr Inc. and SovrLabs; Chair of the W3C Agent Trust Protocol Community Group;
+TSC member at LFDT NTI in a personal capacity. GitHub: bigblackcoder. He signs list messages as submitted in his individual capacity.
+
+Work items:
+
+- Trust KR Task Force. Co-lead and coordinator; organises contributions, prepares consultation summaries, sets review checkpoints. (20 Nov)
+
+- Trust scope, agentic. Identity, delegated authority, lifecycle changes, revocation, runtime policy, enforcement, decision and outcome evidence. (19 Nov)
+
+- Trust scope, non-agentic. Model provenance, reliability, evaluation evidence, limitations, interpretation of trust in model outputs. (19 Nov)
+
+- Artefact inventory. Uses it as the starting point; invites corrections, missing references and clarification of status. (19 Nov)
+
+- Pull request review. First reviewer in the agreed order, starting with #35; evidence, test vectors and reproduction instructions in the repository, runnable checkers pinned elsewhere by commit and checksum. (28 Nov, 1 Dec)
+
+- Crosswalk reviews. Keeps review records scoped to the cited version of a source; separates editor decisions from reviewer findings. (30 Nov)
+
+- Open participation. Keeps the work accessible to contributors who cannot attend live calls; invites others to lead or review a work item. (19 Nov)
+
+ Alignment work identifies where representations agree, differ or need more work, and does not promote a particular implementation or protocol.
 

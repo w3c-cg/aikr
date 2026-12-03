@@ -1,0 +1,52 @@
+{
+  "halves": [
+    {
+      "path": "vectors/0/narrow",
+      "status": "implemented-unexercised",
+      "observed": [
+        "accept"
+      ],
+      "kind": "declared_unexercised"
+    },
+    {
+      "path": "vectors/0/sound",
+      "status": "implemented",
+      "observed": [
+        "accept",
+        "reject"
+      ],
+      "kind": "exercised"
+    },
+    {
+      "path": "vectors/1/constant",
+      "status": "implemented-unexercised",
+      "observed": [
+        "accept"
+      ],
+      "kind": "declared_unexercised"
+    },
+    {
+      "path": "vectors/1/counting",
+      "status": "implemented",
+      "observed": [
+        "accept",
+        "reject"
+      ],
+      "kind": "exercised"
+    }
+  ],
+  "counts": {
+    "exercised": 2,
+    "declared_unexercised": 2,
+    "undeclared_gap": 0,
+    "outside_vocabulary": 0,
+    "other": 0
+  },
+  "vocabulary": {
+    "accepting": "accept",
+    "rejecting": "reject"
+  },
+  "verdict": "NO_UNDECLARED_GAP",
+  "source": "fixtures/external/he-ep00-results.json",
+  "note": "Audits an external record for silent exercise gaps. Openly declared unexercised checks do not fail this run; silently unexercised ones do."
+}

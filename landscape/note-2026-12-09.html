@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Note on the AI KR CG Landscape Map and the Agentic Standards Map (9 December 2026)</title>
+<style>
+ :root{--blue:#005a9c;--line:#c3cedb}
+ body{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.55;color:#1a1a1a;max-width:52em;margin:0 auto;padding:1.6em 1.2em;background:#fff}
+ a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+ h1{font-size:1.45em;margin:0 0 .2em} h2{font-size:1.1em;color:var(--blue);margin:1.6em 0 .4em}
+ .wd{display:inline-block;background:#fbe9c8;border:1px solid #e3b873;color:#7a4c00;padding:1px 8px;border-radius:4px;font-size:.78em;font-weight:700}
+ .meta{display:grid;grid-template-columns:max-content 1fr;gap:2px 14px;font-size:.86em;color:#33404d;background:#f7f9fb;border:1px solid #dde4ec;border-radius:6px;padding:.6em .9em;margin:.6em 0 1em}
+ .meta dt{font-weight:600;color:#5a6570} .meta dd{margin:0}
+ table{border-collapse:collapse;width:100%;font-size:.88em;margin:.5em 0}
+ th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+ th{background:#f0f4fa;color:#1d3c5a}
+ ul{padding-left:1.2em} li{margin-bottom:.25em}
+ .count{font-weight:700;color:var(--blue)}
+ .ask{background:#eef7f1;border:1px solid #bfe0cb;border-left:5px solid #1a7f37;border-radius:6px;padding:.7em 1em;margin:1em 0}
+ .small{font-size:.84em;color:#5a6570}
+</style>
+</head>
+<body>
+<h1>Note on the AI KR CG Landscape Map and the Agentic Standards Map</h1>
+<p><span class="wd">OPEN FOR CONSULTATION</span></p>
+<dl class="meta">
+  <dt>Date</dt><dd>9 December 2026</dd>
+  <dt>Editor</dt><dd>W3C AI KR Community Group</dd>
+  <dt>Refers to</dt><dd><a href="https://w3c-cg.github.io/aikr/landscape/">AI KR CG Agentic AI Standards Landscape Map</a> (version of 9 December 2026, 69 entries) and the <a href="https://frmoretto.github.io/agentic-standards-map/">Agentic Standards Map</a> by Francesco Marinoni Moretto (version 1.8 of 7 December 2026, 66 entries)</dd>
+</dl>
+
+<p>Two public maps now track standards work for AI agents. This note records when the AI KR CG map was started and shared, compares what each map covers and which dimensions each records, and links the two.</p>
+
+<h2>History of the AI KR CG map</h2>
+<ul>
+  <li><b>February 2026.</b> The chair offered the outline of a map of agentic AI as a contribution on public-webagents (<a href="https://lists.w3.org/Archives/Public/public-webagents/2026Feb/0006.html">message</a>).</li>
+  <li><b>26 June 2026.</b> Map first published in the AI KR CG repository, at <code>landscape/</code>. Revised on 27 June, when it was linked from the repository index page together with the standards inventory, file map and summary.</li>
+  <li><b>16 July 2026.</b> Repository shared on public-aikr with a request for comments, corrections and additions (<a href="https://lists.w3.org/Archives/Public/public-aikr/2026Jul/0007.html">message</a>).</li>
+  <li><b>10 October 2026.</b> Updated repository index page, which lists the map, shared on public-aikr: "Comments welcome on the list or on the issues" (<a href="https://lists.w3.org/Archives/Public/public-aikr/2026Oct/0000.html">message</a>).</li>
+  <li><b>26 October 2026.</b> Map updated to 55 entries and announced directly on public-aikr and public-webagents as "Map of Agentic AI Standards, open for contributions" (<a href="https://lists.w3.org/Archives/Public/public-aikr/2026Oct/0003.html">message</a>).</li>
+  <li><b>9 December 2026.</b> Map updated to 69 entries, with this note.</li>
+</ul>
+<p class="small">For reference, the Agentic Standards Map lists version 1.0.0, then 1.0.1 on 14 October 2026, with weekly versions since; its repository holds the full history.</p>
+
+<h2>Coverage</h2>
+<p>Counts compare entries by effort, as of the two versions named above. One entry on one map can correspond to two on the other (A2A, for example, is one entry here and two there), so the overlap counts differ slightly by map.</p>
+<table>
+  <tr><th>Group</th><th>Count</th><th>Efforts</th></tr>
+  <tr><td>On both maps</td><td class="count">31 entries here (35 there)</td><td>WebMCP; Agent-Ready Video CG; AI Agent Protocol CG; A2WF CG; Agent Identity Registry CG; W3C Agentic Web WG (draft charter); DID and DID Resolution; IETF agentproto, DAWN, DNS-AID, WIMSE, Web Bot Auth, AIPREF, AUDIT; MCP and MCP Server Cards; A2A; AI Catalog; ARD; ANP; TRACE; UCP; AP2; ACP; x402; MPP (as the HTTP payment authentication draft); OpenID AAuth WG; OpenID AuthZEN agent drafts; DIF Trusted AI Agents WG with KYA-OS; FIDO agentic work; IEEE P3931</td></tr>
+  <tr><td>Only on this map</td><td class="count">38</td><td>
+    <b>W3C community groups (16):</b> Semantic Agent Communication; Ontology for Agents; Web Content Browser for Agents; Procedural Memory KR; Cognitive AI; Autonomous Agents on the Web; Agentic Arbitration; AI Agent Memory Interoperability; Voice Interaction; AIVS; Agent Declaration &amp; Assurance; Agent Trust Protocol; Agent Conformance &amp; Benchmarking; AI Judgement Event; AI Computed Provenance; AI Content Disclosure.<br>
+    <b>W3C base specifications and groups (6):</b> RDF &amp; SPARQL; SHACL; Web of Things; Verifiable Credentials; Solid; Web &amp; AI Interest Group.<br>
+    <b>IETF (1):</b> draft-stone vcap, atep and aivs.<br>
+    <b>Industry and open source (7):</b> Microsoft NLWeb; AGNTCY; Agent Skills; AGENTS.md; OpenEnv and OpenSandbox; Open Responses; ERC-8004.<br>
+    <b>Governance and standards bodies (8):</b> NIST AI RMF; NIST CAISI agent standards; IMDA agentic AI framework; Five Eyes agentic guidance; ISO/IEC SC 42; IEEE 7003 / P7000; IEEE P3833; OpenID AI Identity Management CG.</td></tr>
+  <tr><td>Only on the Agentic Standards Map</td><td class="count">31</td><td>
+    <b>Product identity (8):</b> GS1 Conformant Resolver, Digital Link, EPCIS and CBV, Web Vocabulary; UN Global Trust Register; UN Transparency Protocol Identity Resolver; CEN/CENELEC JTC 24 Digital Product Passport standards; schema.org baseline vocabulary.<br>
+    <b>Payments, checkout and consent (10):</b> Visa Trusted Agent Protocol; Mastercard Agent Pay; Verifiable Intent; KYAPay; EMV Agentic Payments Framework; PACT; Personal Agent Protocol (Poppy); Shopify MCP surfaces; Accord Project; EMILIA Protocol.<br>
+    <b>AAIF bodies (3):</b> AAIF structure; Identity and Trust group; Agentic Commerce WG.<br>
+    <b>W3C (6):</b> DID Methods WG; Browser Testing and Tools WG; Web Payment Security IG; Digital Policy WG (ODRL, draft charter); W3C/GS1 e-commerce workshop; TPAC 2026 breakouts on agents.<br>
+    <b>IETF (2):</b> vcon WG; individual seller-side drafts.<br>
+    <b>Other (2):</b> IAB Tech Lab agentic advertising drafts; schema.org open issues on agents and commerce.</td></tr>
+</table>
+<p>The AI KR CG map covers agentic AI across all layers, from knowledge representation to governance, and lists commerce efforts where they bear on representation, interoperability or trust. The Agentic Standards Map covers agentic commerce in depth: product identity, payments, checkout, and the venues where that work happens.</p>
+
+<h2>Dimensions recorded</h2>
+<table>
+  <tr><th>Dimension</th><th>AI KR CG Landscape Map</th><th>Agentic Standards Map</th></tr>
+  <tr><td>Framework layer</td><td>Yes: representation, alignment, interoperability, trust, governance</td><td>No layer; entries grouped by venue and kind, and four commerce seams (discovery, product identity, agent identity, checkout)</td></tr>
+  <tr><td>Openness</td><td>Yes: open or gated, by who can take part</td><td>No access field (its participation field discloses the author's own involvement)</td></tr>
+  <tr><td>Link to knowledge representation work</td><td>Yes: taxonomy, vocabulary, AIAO categories; coverage per knowledge domain in the companion gap analysis</td><td>No</td></tr>
+  <tr><td>Body type</td><td>Colour cluster: W3C, IETF, industry, governance / SDO</td><td>Venue field, finer grained</td></tr>
+  <tr><td>Verification</td><td>Verified or unconfirmed mark per entry; changes dated per version</td><td>Dated status per entry; every statement linked, with its source class</td></tr>
+  <tr><td>Next steps and limits</td><td>No</td><td>Next committed item with date; stated limits; open proposals</td></tr>
+  <tr><td>Relations</td><td>Position on a shared grid</td><td>Overlap graph; payment protocol comparison matrix</td></tr>
+  <tr><td>Machine-readable output</td><td>No</td><td>JSON and Markdown bundle; calendar</td></tr>
+</table>
+
+<h2>Links between the maps</h2>
+<div class="ask">
+  <p>The AI KR CG Landscape Map links to the Agentic Standards Map. We invite its editor to add a link to the AI KR CG Landscape Map in return: read together, the two maps give wider coverage than either alone, by layer and openness here and by status and evidence there.</p>
+  <p>Agentic AI standards work changes week by week. Either map may be incomplete or out of date at any time, and corrections to this one are welcome through a <a href="https://github.com/w3c-cg/aikr/issues/new?title=%5Blandscape%5D%20">GitHub issue</a> (title starting <code>[landscape]</code>) or on <a href="mailto:public-aikr@w3.org">public-aikr@w3.org</a>.</p>
+</div>
+
+<p class="small">Sources for the comparison: the Landscape Map source (<code>landscape/index.html</code>, 9 December 2026) and the Agentic Standards Map data file <code>map.json</code>, version 1.8, read on 9 December 2026. License: CC BY 4.0.</p>
+</body>
+</html>

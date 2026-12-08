@@ -34,7 +34,15 @@
   .w3c{border-color:#1D9E75;color:#0e6b4e} .ietf{border-color:#2D7DD2;color:#1d5a96}
   .ind{border-color:#D85A30;color:#a8410f} .gov{border-color:#8A8780;color:#5f5d57}
   .mk{font-size:.85em} .ok{color:#1a7f37} .q{color:#9a6700}
-  .new{font-size:.75em;font-weight:700;color:#fff;background:#534AB7;border-radius:3px;padding:0 3px;margin-left:2px}
+  .upd{font-size:.75em;font-weight:700;color:#fff;background:#b7791f;border-radius:3px;padding:0 3px;margin-left:2px}
+ .oct{font-size:.72em;font-weight:700;color:#534AB7;background:#efeefc;border:1px solid #cfcbf0;border-radius:3px;padding:0 3px;margin-left:2px}
+ .filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.8em;margin:.5em 0 .2em}
+ .filters button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:5px;padding:3px 9px;cursor:pointer;color:#33404d}
+ .filters button[aria-pressed="true"]{background:#005a9c;border-color:#005a9c;color:#fff}
+ .chip.dim{opacity:.22}
+ .related{font-size:.86em;background:#fff8ec;border:1px solid #f0d9a8;border-left:5px solid #b7791f;border-radius:6px;padding:.6em .9em;margin:.4em 0 1em}
+ .changes li{margin-bottom:.35em}
+ .new{font-size:.75em;font-weight:700;color:#fff;background:#534AB7;border-radius:3px;padding:0 3px;margin-left:2px}
   #panel{margin-top:.8em;min-height:38px;border:1px solid var(--line);border-radius:6px;background:#f6f9fc;padding:8px 11px;font-size:.84em;color:#5a6570}
   .note{color:#5a6570;font-size:.8em;margin-top:.8em}
   .changes{font-size:.82em;color:#33404d;margin-top:1em}
@@ -48,7 +56,8 @@
 
 <dl class="meta">
   <dt>First published</dt><dd>26 June 2026</dd>
-  <dt>Last updated</dt><dd>26 October 2026</dd>
+  <dt>Last updated</dt><dd>9 December 2026</dd>
+  <dt>Previous versions</dt><dd>26 October 2026 · 27 June 2026 · 26 June 2026 (<a href="https://github.com/w3c-cg/aikr/commits/main/landscape/index.html">commit history</a>)</dd>
   <dt>This version</dt><dd><a href="https://w3c-cg.github.io/aikr/landscape/">https://w3c-cg.github.io/aikr/landscape/</a></dd>
   <dt>Source folder</dt><dd><a href="https://github.com/w3c-cg/aikr/tree/main/landscape">github.com/w3c-cg/aikr/tree/main/landscape</a></dd>
   <dt>Editor</dt><dd>W3C AI KR Community Group</dd>
@@ -61,6 +70,12 @@
   or write to <a href="mailto:public-aikr@w3.org">public-aikr@w3.org</a>.
   Contributions to the repository require participation in the
   <a href="https://www.w3.org/community/aikr/">AI KR Community Group</a> so that the W3C CLA covers them.
+</div>
+
+<div class="related">
+  <b>Related map.</b> For agentic commerce in depth (payment protocols, product identity, merchant and checkout protocols, with dated sources for each statement), see the
+  <a href="https://frmoretto.github.io/agentic-standards-map/">Agentic Standards Map</a> by Francesco Marinoni Moretto (CC BY 4.0, DOI <a href="https://doi.org/10.5281/zenodo.23357361">10.5281/zenodo.23357361</a>).
+  This map covers the wider agentic AI field by layer and openness, and lists commerce efforts only where they bear on representation, interoperability or trust.
 </div>
 
 <nav style="font-size:.85em;color:#5a6570;background:#f0f4fa;border:1px solid #cdd9ea;border-radius:6px;padding:.6em .9em;margin:.4em 0 1.2em">
@@ -79,13 +94,19 @@
   <span><span class="sw" style="background:#2D7DD2"></span>IETF</span>
   <span><span class="sw" style="background:#D85A30"></span>Industry</span>
   <span><span class="sw" style="background:#8A8780"></span>Governance / SDO</span>
-  <span>&nbsp;|&nbsp; <span class="ok">✓</span> verified live · <span class="q">~</span> unconfirmed · <span class="new">NEW</span> added October 2026</span>
+  <span>&nbsp;|&nbsp; <span class="ok">✓</span> verified live · <span class="q">~</span> unconfirmed · <span class="new">NEW</span> added December 2026 · <span class="upd">UPD</span> updated December 2026 · <span class="oct">OCT</span> added October 2026</span>
 </div>
 
 <div class="aikr-band">
   <b>AI KR CG</b> — the representational / mapping layer <em>over</em> the whole landscape below: it tracks, aligns and exposes these efforts using ontic maps and the AIAO + interoperability framework. <span class="ok">✓</span>
 </div>
 
+<div class="filters" role="group" aria-label="Show entries">
+  <span><b>Show:</b></span>
+  <button type="button" data-f="all" aria-pressed="true">All entries</button>
+  <button type="button" data-f="dec">Changes in this version (December 2026)</button>
+  <button type="button" data-f="oct">Added October 2026</button>
+</div>
 <div class="board-wrap">
 <div class="board" id="board">
   <div></div>
@@ -118,23 +139,29 @@
 <div class="changes">
   <h2>Change log</h2>
   <ul>
-    <li><b>26 October 2026.</b> Added IETF agentproto, DAWN and WIMSE; W3C Agent Conformance and Benchmarking, AI Judgement Event, AI Computed Provenance and Agent-Ready Video CGs and the Web &amp; AI Interest Group; AAIF projects (Agent Skills, Open Responses, AGENTS.md, OpenEnv and OpenSandbox); x402 Foundation, MPP, UCP and ACP; ERC-8004; NIST CAISI, IMDA and Five Eyes guidance; OpenID AI Identity Management CG; IEEE P3833. WebMCP entry marked for re-check. Dates, feedback route and updated reading links added.</li>
-    <li><b>27 June 2026.</b> Revision of the first version.</li>
+    <li><b>9 December 2026.</b> 14 entries added (55 to 69), 4 entries updated, each checked against its own source in December 2026.
+      <br><i>Added, open:</i> IETF Web Bot Auth WG; IETF AUDIT (BoF, not chartered); DNS for AI Discovery (DNS-AID, individual draft); W3C Agentic Web WG (draft charter); OpenID Foundation AAuth WG; OpenID AuthZEN agent drafts (AARP, COAZ); Agent Network Protocol (ANP).
+      <br><i>Added, gated:</i> DIF Trusted AI Agents WG (with KYA-OS); FIDO Alliance agentic authentication and payments work; IEEE P3931 (ADDR); AI Catalog (Linux Foundation); MCP Server Cards (experimental extension); Agentic Resource Discovery (ARD); TRACE (Linux Foundation).
+      <br><i>Updated:</i> IETF DAWN, now an active working group with an approved charter; WebMCP, Draft Community Group Report of 4 December 2026 defining <code>document.modelContext</code> and <code>registerTool()</code>, and listed as initial input to the draft Agentic Web WG charter (re-check from October closed); A2A, hosted project of the Agentic AI Foundation since August 2026; DID, adds DID Resolution, Candidate Recommendation Draft of 30 November 2026.
+      <br><i>Also:</i> link to the Agentic Standards Map for agentic commerce; badges and a filter to show the entries changed in this version; list of previous versions.
+      <br><i>Considered and not added:</i> W3C Digital Policy WG draft charter (ODRL 3.0), which does not mention agents in its scope.</li>
+    <li><b>26 October 2026.</b> 22 entries added (33 to 55): IETF agentproto, DAWN and WIMSE; W3C Agent Conformance and Benchmarking, AI Judgement Event, AI Computed Provenance and Agent-Ready Video CGs and the Web &amp; AI Interest Group; AAIF projects (Agent Skills, Open Responses, AGENTS.md, OpenEnv and OpenSandbox); x402 Foundation, MPP, UCP and ACP; ERC-8004; NIST CAISI, IMDA and Five Eyes guidance; OpenID AI Identity Management CG; IEEE P3833. WebMCP entry marked for re-check. Dates, feedback route and updated reading links added. Announced on public-aikr and public-webagents the same day.</li>
+    <li><b>27 June 2026.</b> Revision of the first version: links added to the other AI KR CG pages (index, summary, file map, standards inventory). The repository holding this map was linked on public-aikr in July 2026.</li>
     <li><b>26 June 2026.</b> First published.</li>
   </ul>
 </div>
 
 <script>
 (function(){
-  // [label, cluster, band, layer, verified, focus, isNew]
+  // [label, cluster, band, layer, verified, focus, change]  change: dec = added Dec 2026, upd = updated Dec 2026, oct = added Oct 2026
   var N=[
     ["Semantic Agent Comm","w3c","open","rep","ok","Ontology-grounded agent messages (s-agent-comm)"],
     ["Ontology for Agents (oasis)","w3c","open","rep","ok","Agent/service ontology — aligns w/ AIAO & agonalign"],
     ["Web Content Browser for Agents","w3c","open","rep","ok","Agent-readable representation of web pages"],
     ["Procedural Memory KR","w3c","open","rep","ok","KR of procedures / skills"],
     ["Cognitive AI","w3c","open","rep","ok","Cognitive architectures / primitives"],
-    ["Web ML — WebMCP","w3c","open","rep","q","Web ML CG draft report; tool/context exposure to agents. Reported move from navigator.modelContext to document.modelContext in the July draft, to be confirmed against the spec"],
-    ["Agent-Ready Video","w3c","open","rep","ok","Making relevant video segments findable and playable by agents, with creator credit",1],
+    ["Web ML — WebMCP","w3c","open","rep","ok","Draft Community Group Report (Web Machine Learning CG, 4 December 2026): pages expose tools to agents through document.modelContext and registerTool(). Initial input to Site Capabilities for Agents in the draft Agentic Web WG charter","upd"],
+    ["Agent-Ready Video","w3c","open","rep","ok","Making relevant video segments findable and playable by agents, with creator credit","oct"],
     ["RDF & SPARQL","w3c","open","rep","q","Graph data model + query (base)"],
     ["SHACL (Data Shapes)","w3c","open","rep","ok","Shapes, constraints, validation"],
 
@@ -146,55 +173,71 @@
     ["AI Agent Memory Interop","w3c","open","interop","ok","Portable agent memory / state"],
     ["Voice Interaction","w3c","open","interop","ok","Voice UI controls, dialogue — voiceAI"],
     ["Web of Things","w3c","open","interop","ok","Thing Description: properties/actions/events"],
-    ["IETF agentproto WG","ietf","open","interop","ok","Agent Communication Protocols WG (active). Agentic dialog management protocol, reference architecture, use cases. Names MCP and A2A as application layers it does not change",1],
-    ["IETF DAWN (proposed WG)","ietf","open","interop","ok","Discovery of Agents With Names: learning an agent's type, location and protocols before invoking it; DNS / mDNS. Charter under IESG/IAB review",1],
+    ["IETF agentproto WG","ietf","open","interop","ok","Agent Communication Protocols WG (active). Agentic dialog management protocol, reference architecture, use cases. Names MCP and A2A as application layers it does not change","oct"],
+    ["IETF DAWN WG","ietf","open","interop","ok","Discovery of Agents With Names: active working group, charter-ietf-dawn-01 approved. Minimum public discovery information about agents and other AI resources, for initial discovery only","upd"],
+    ["DNS-AID (individual draft)","ietf","open","interop","ok","DNS for AI Discovery: publish agents in DNS with SVCB, DNSSEC and DANE so other agents can find them. Individual draft, not adopted by a WG","dec"],
+    ["W3C Agentic Web WG (draft charter)","w3c","open","interop","ok","Proposed WG on how pages and web apps expose functionality to agents and how browsers give agents access, with the user informed and in control. Lists IETF webbotauth for coordination","dec"],
+    ["Agent Network Protocol (ANP)","ind","open","interop","ok","Open-source agent communication protocol, ANP 1.2 specification set; Apache-2.0, community-run","dec"],
 
     ["AIVS","w3c","open","trust","ok","Agentic integrity verification (cf. Sanctuary)"],
     ["Agent Declaration & Assurance","w3c","open","trust","ok","Capability / assurance manifests"],
     ["Agent Identity Registry","w3c","open","trust","ok","Agent identity registration/resolution"],
     ["Agent Trust Protocol","w3c","open","trust","ok","Trust signals / handshake"],
-    ["Agent Conformance & Benchmarking","w3c","open","trust","ok","Open, reproducible methods for measuring conformance of agents to identity, protocol, memory and proof specifications",1],
-    ["AI Judgement Event","w3c","open","trust","ok","Recording, transferring and verifying responsibility; cryptographic receipts for AI-mediated decisions",1],
-    ["AI Computed Provenance","w3c","open","trust","ok","Machine-checked, cryptographically founded record of how each fact in AI-assisted research is known",1],
+    ["Agent Conformance & Benchmarking","w3c","open","trust","ok","Open, reproducible methods for measuring conformance of agents to identity, protocol, memory and proof specifications","oct"],
+    ["AI Judgement Event","w3c","open","trust","ok","Recording, transferring and verifying responsibility; cryptographic receipts for AI-mediated decisions","oct"],
+    ["AI Computed Provenance","w3c","open","trust","ok","Machine-checked, cryptographically founded record of how each fact in AI-assisted research is known","oct"],
     ["Verifiable Credentials","w3c","open","trust","ok","Issuer · holder · verifier; proofs"],
-    ["DID","w3c","open","trust","ok","Decentralized identifiers"],
+    ["DID · DID Resolution","w3c","open","trust","ok","Decentralized identifiers; DID Resolution v1 is a Candidate Recommendation Draft (DID WG, 30 November 2026)","upd"],
     ["Solid","w3c","open","trust","ok","Pods; data sovereignty"],
     ["IETF draft-stone-vcap/atep/aivs","ietf","open","trust","ok","Escrow, reputation, proof — cite AI KR CG TN"],
-    ["IETF WIMSE","ietf","open","trust","ok","Workload identity WG (chartered 2024); current home for agent identity drafts, none yet adopted",1],
-    ["ERC-8004","ind","open","trust","ok","Ethereum Draft EIP for agent registries; mainnet reference deployments since January 2026",1],
-    ["OpenID AI Identity Mgmt CG","gov","open","trust","q","Use cases, terminology and gaps for agent identity; protocol work out of scope. Access model to be confirmed",1],
+    ["IETF WIMSE","ietf","open","trust","ok","Workload identity WG (chartered 2024); current home for agent identity drafts, none yet adopted","oct"],
+    ["IETF Web Bot Auth WG","ietf","open","trust","ok","Cryptographic authentication of automated clients to websites, and information about their operators (active WG)","dec"],
+    ["IETF AUDIT (BoF)","ietf","open","trust","ok","Agent Use of Delegation and Interaction Traceability; BoF stage, not chartered","dec"],
+    ["OpenID AAuth WG","gov","open","trust","ok","How an agent proves who it is and who it acts for, and obtains and uses authorization across trust domains. Contribution agreement required; first meeting 30 November 2026","dec"],
+    ["OpenID AuthZEN agent drafts","gov","open","trust","ok","Working Group Drafts AARP (request and approval prerequisites) and COAZ (authorization of MCP tools), adopted June 2026","dec"],
+    ["ERC-8004","ind","open","trust","ok","Ethereum Draft EIP for agent registries; mainnet reference deployments since January 2026","oct"],
+    ["OpenID AI Identity Mgmt CG","gov","open","trust","q","Use cases, terminology and gaps for agent identity; protocol work out of scope. Access model to be confirmed","oct"],
 
     ["AI Content Disclosure","w3c","open","gov","ok","Provenance / disclosure of AI content"],
-    ["W3C Web & AI IG","w3c","open","gov","ok","Interest Group forum on how AI intersects with Web technologies; chartered to November 2027 (public-webai)",1],
+    ["W3C Web & AI IG","w3c","open","gov","ok","Interest Group forum on how AI intersects with Web technologies; chartered to November 2027 (public-webai)","oct"],
     ["IETF AIPREF","ietf","open","gov","ok","AI content-usage preferences"],
     ["NIST AI RMF","gov","open","gov","q","Govern · Map · Measure · Manage (open gov pub)"],
-    ["NIST CAISI Agent Standards","gov","open","gov","ok","AI Agent Standards Initiative (February 2026); NCCoE agent identity and authorization concept paper; agent overlays to SP 800-53 in development",1],
-    ["IMDA Agentic AI Framework","gov","open","gov","ok","Singapore Model AI Governance Framework for Agentic AI",1],
-    ["Five Eyes agentic guidance","gov","open","gov","ok","Careful Adoption of Agentic AI Services (CISA, NSA and partners)",1],
+    ["NIST CAISI Agent Standards","gov","open","gov","ok","AI Agent Standards Initiative (February 2026); NCCoE agent identity and authorization concept paper; agent overlays to SP 800-53 in development","oct"],
+    ["IMDA Agentic AI Framework","gov","open","gov","ok","Singapore Model AI Governance Framework for Agentic AI","oct"],
+    ["Five Eyes agentic guidance","gov","open","gov","ok","Careful Adoption of Agentic AI Services (CISA, NSA and partners)","oct"],
 
     ["MCP","ind","gated","rep","ok","Tools/resources/prompts — Anthropic→LF (AAIF)"],
     ["Microsoft NLWeb","ind","gated","rep","q","Natural-language endpoints over sites"],
-    ["Agent Skills (AAIF)","ind","gated","rep","ok","Open format packaging instructions, scripts and resources that agents load on demand",1],
-    ["AGENTS.md (AAIF)","ind","gated","rep","ok","One of the three AAIF launch projects, with MCP and goose",1],
-    ["OpenEnv · OpenSandbox (AAIF)","ind","gated","rep","ok","RL environment framework and hub; sandbox runtime for AI applications",1],
+    ["Agent Skills (AAIF)","ind","gated","rep","ok","Open format packaging instructions, scripts and resources that agents load on demand","oct"],
+    ["AGENTS.md (AAIF)","ind","gated","rep","ok","One of the three AAIF launch projects, with MCP and goose","oct"],
+    ["OpenEnv · OpenSandbox (AAIF)","ind","gated","rep","ok","RL environment framework and hub; sandbox runtime for AI applications","oct"],
+    ["MCP Server Cards","ind","gated","rep","ok","Static JSON metadata describing a remote MCP server's identity and endpoints (SEP-2127); experimental extension","dec"],
 
-    ["A2A","ind","gated","interop","ok","Agent Cards; task lifecycle — Google→LF (AAIF)"],
+    ["A2A","ind","gated","interop","ok","Agent Cards; task lifecycle. Hosted project of the Agentic AI Foundation (Linux Foundation) since August 2026","upd"],
     ["AGNTCY","ind","gated","interop","q","Agent directory · identity · observability (LF)"],
-    ["Open Responses (AAIF)","ind","gated","interop","ok","Open spec for interoperable LLM interfaces across providers",1],
-    ["Google UCP","ind","gated","interop","ok","Universal Commerce Protocol: discovery to checkout to order management; aligns with AP2, reachable via A2A or MCP",1],
+    ["Open Responses (AAIF)","ind","gated","interop","ok","Open spec for interoperable LLM interfaces across providers","oct"],
+    ["Google UCP","ind","gated","interop","ok","Universal Commerce Protocol: discovery to checkout to order management; aligns with AP2, reachable via A2A or MCP","oct"],
+    ["AI Catalog (LF)","ind","gated","interop","ok","Nestable JSON container for discovering MCP servers, A2A agent cards and other AI artifacts; v0.9, release candidate for v1.0","dec"],
+    ["Agentic Resource Discovery (ARD)","ind","gated","interop","ok","Discovery of tools, skills, MCP servers, APIs and agents; oversight board of Google, Hugging Face, Microsoft, Amazon and Cisco","dec"],
 
     ["Google AP2","ind","gated","trust","ok","Agent payments: mandates, settlement — conduit"],
-    ["ACP (Agentic Commerce)","ind","gated","trust","ok","Agentic Commerce Protocol (Stripe, OpenAI, Meta); Apache-2.0",1],
-    ["x402 Foundation","ind","gated","trust","ok","HTTP-native payments for agents and APIs; Linux Foundation body since July 2026",1],
-    ["MPP (Stripe · Tempo)","ind","gated","trust","ok","Machine Payments Protocol: HTTP 402 challenge, agent pays, receives receipt",1],
+    ["ACP (Agentic Commerce)","ind","gated","trust","ok","Agentic Commerce Protocol (Stripe, OpenAI, Meta); Apache-2.0","oct"],
+    ["x402 Foundation","ind","gated","trust","ok","HTTP-native payments for agents and APIs; Linux Foundation body since July 2026","oct"],
+    ["MPP (Stripe · Tempo)","ind","gated","trust","ok","Machine Payments Protocol: HTTP 402 challenge, agent pays, receives receipt","oct"],
+    ["TRACE (LF)","ind","gated","trust","ok","Portable, signed runtime evidence about agent runs, verifiable offline; v0.2 developer preview, Linux Foundation series","dec"],
+    ["DIF Trusted AI Agents WG","gov","gated","trust","ok","Interoperable stack for trustworthy agents; Delegated Authority and KYA-OS task forces. DIF membership required","dec"],
+    ["FIDO agentic authentication","gov","gated","trust","q","Agentic Authentication and Payments technical working groups (April 2026); AP2 and Verifiable Intent contributed. Access model to be confirmed","dec"],
 
     ["ISO/IEC SC 42","gov","gated","gov","q","AI vocabulary, risk, management systems"],
     ["IEEE 7003 / P7000","gov","gated","gov","q","Algorithmic bias & ethics (membership)"],
-    ["IEEE P3833","gov","gated","gov","ok","Framework for proactive AI agents with multimodal HCI (active PAR)",1]
+    ["IEEE P3833","gov","gated","gov","ok","Framework for proactive AI agents with multimodal HCI (active PAR)","oct"],
+    ["IEEE P3931 (ADDR)","gov","gated","interop","ok","Agent Description, Discovery, and Registry Interoperability; draft development","dec"]
+
   ];
   var panel=document.getElementById('panel');
   function show(n){
     panel.innerHTML='<b style="color:#1a1a1a">'+n[0]+'</b> &nbsp;'+n[5]+
+      (n[6]==='dec'?' &nbsp;<i>Added December 2026.</i>':n[6]==='upd'?' &nbsp;<i>Updated December 2026.</i>':n[6]==='oct'?' &nbsp;<i>Added October 2026.</i>':'')+
       ' &nbsp;<span style="color:'+(n[2]==='open'?'#1a7f37':'#b3261e')+'">['+(n[2]==='open'?'open · web':'gated')+']</span>';
   }
   N.forEach(function(n){
@@ -202,12 +245,23 @@
     var c=document.createElement('span');
     c.className="chip "+({w3c:'w3c',ietf:'ietf',ind:'ind',gov:'gov'}[n[1]]);
     c.tabIndex=0;
-    c.innerHTML='<span class="mk '+n[4]+'">'+(n[4]==='ok'?'✓':'~')+'</span>'+n[0].replace(/&/g,'&amp;')+(n[6]?'<span class="new">NEW</span>':'');
+    c.innerHTML='<span class="mk '+n[4]+'">'+(n[4]==='ok'?'✓':'~')+'</span>'+n[0].replace(/&/g,'&amp;')+({dec:'<span class="new">NEW</span>',upd:'<span class="upd">UPD</span>',oct:'<span class="oct">OCT</span>'}[n[6]]||'');
     c.addEventListener('mouseenter',function(){show(n);});
     c.addEventListener('focus',function(){show(n);});
     c.addEventListener('click',function(){show(n);});
+    c.setAttribute('data-ch',n[6]||'');
     cell.appendChild(c);
   });
+  var btns=document.querySelectorAll('.filters button');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.getAttribute('data-f');
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    document.querySelectorAll('.chip').forEach(function(ch){
+      var d=ch.getAttribute('data-ch');
+      var on=f==='all'||(f==='dec'&&(d==='dec'||d==='upd'))||(f==='oct'&&d==='oct');
+      ch.classList.toggle('dim',!on);
+    });
+  });});
 })();
 </script>
 </body>

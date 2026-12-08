@@ -38,7 +38,8 @@
   <ul>
     <li>Status changed from "Working Draft" to "Open for consultation".</li>
     <li>Change log added.</li>
-    <li>Entries and coverage calls are unchanged since June 2026. Efforts added to the map since then are listed in the <a href="https://w3c-cg.github.io/aikr/landscape/">Landscape Map</a>.</li>
+    <li>Agent discovery added to section 3 (IETF DAWN, DNS-AID, AI Catalog, ARD, MCP Server Cards, IEEE P3931) and as a recommended work item.</li>
+    <li>Other entries and coverage calls are unchanged since June 2026. Efforts added to the map since then are listed in the <a href="https://w3c-cg.github.io/aikr/landscape/">Landscape Map</a>.</li>
   </ul>
   Full history in the <a href="#changelog">change log</a> at the end of the page.
 </div>
@@ -63,7 +64,7 @@
 <table class="dash"><thead><tr><th>Knowledge domain</th><th>Coverage</th><th>Summary</th></tr></thead><tbody>
 <tr><td class="t">1. Agent types &amp; autonomy</td><td class="b g">GAP</td><td>No ratified standard describes agent types or autonomy levels; only governance frameworks reference risk tiers.</td></tr>
 <tr><td class="t">2. Cognition &amp; capability</td><td class="b g">GAP</td><td>Planning, goal specification and perception have no standards; agent memory now has an emerging W3C community group.</td></tr>
-<tr><td class="t">3. Interaction, communication &amp; identity</td><td class="b p">PARTIAL</td><td>A vibrant de-facto protocol layer and maturing identity primitives, but no single ratified web standard yet.</td></tr>
+<tr><td class="t">3. Interaction, communication &amp; identity</td><td class="b p">PARTIAL</td><td>A vibrant de-facto protocol layer, maturing identity primitives and several competing agent discovery efforts, but no single ratified web standard yet.</td></tr>
 <tr><td class="t">4. Commerce &amp; settlement</td><td class="b p">PARTIAL</td><td>Several competing de-facto payment protocols; no ratified settlement standard.</td></tr>
 <tr><td class="t">5. Oversight, safety &amp; interpretability</td><td class="b p">PARTIAL</td><td>Strong de-facto security frameworks and regulatory anchors exist; no ratified oversight vocabulary, and interpretability remains research.</td></tr>
 <tr><td class="t">6. Regulation &amp; governance</td><td class="b p">PARTIAL</td><td>Binding regulation exists (EU AI Act, DORA, MiCA); agentic-specific governance is still forming.</td></tr>
@@ -88,7 +89,7 @@
 <tr><td class="t">Perception</td><td>No dedicated standards venue</td><td class="gap">GAP</td><td>—</td><td class="s">—</td></tr>
 </tbody></table>
 <h2 id="c3">3. Interaction, communication &amp; identity <span class="b p">PARTIAL</span></h2>
-<p class="cn">A vibrant de-facto protocol layer and maturing identity primitives, but no single ratified web standard yet.</p>
+<p class="cn">A vibrant de-facto protocol layer, maturing identity primitives and several competing agent discovery efforts, but no single ratified web standard yet.</p>
 <table class="std"><thead><tr><th>Standard / effort</th><th>What it covers</th><th>Coverage</th><th>Openness</th><th>Source</th></tr></thead>
 <tbody>
 <tr><td class="t">A2A (Agent2Agent)</td><td>Inter-agent communication / coordination</td><td class="">De-facto</td><td>open</td><td class="s"><a href="https://a2a-protocol.org/">Linux Foundation</a></td></tr>
@@ -100,6 +101,13 @@
 <tr><td class="t">DID (Decentralized Identifiers)</td><td>Agent identity</td><td class="">Candidate Rec (Mar 2026)</td><td>open</td><td class="s"><a href="https://www.w3.org/TR/did-1.1/">W3C</a></td></tr>
 <tr><td class="t">Verifiable Credentials 2.0</td><td>Agent credentials</td><td class="">Recommendation</td><td>open</td><td class="s"><a href="https://www.w3.org/TR/vc-data-model-2.0/">W3C</a></td></tr>
 <tr><td class="t">W3C AI Agent Protocol CG</td><td>Inter-agent comms / identity / metadata</td><td class="">Pre-spec</td><td>open</td><td class="s"><a href="https://w3c-cg.github.io/ai-agent-protocol/">W3C</a></td></tr>
+<tr><td colspan="5" style="background:#eaf1f8;font-weight:700;color:#005a9c">Agent discovery <span style="font-weight:400;color:#445">(added 9 December 2026): how a client finds agents, tools and their endpoints before invoking them</span></td></tr>
+<tr><td class="t">IETF DAWN (Discovery of Agents With Names)</td><td>Minimum public discovery information about agents and other AI resources, for initial discovery</td><td class="">Active WG (charter-ietf-dawn-01 approved)</td><td>open</td><td class="s"><a href="https://datatracker.ietf.org/wg/dawn/about/">IETF</a></td></tr>
+<tr><td class="t">DNS for AI Discovery (DNS-AID)</td><td>Publishing agents in DNS with SVCB, DNSSEC and DANE</td><td class="">Individual draft (Nov 2026), not WG-adopted</td><td>open</td><td class="s"><a href="https://datatracker.ietf.org/doc/draft-mozleywilliams-dawn-dnsaid/">IETF</a></td></tr>
+<tr><td class="t">AI Catalog</td><td>Nestable JSON container for discovering MCP servers, A2A agent cards and other AI artifacts</td><td class="">v0.9, release candidate for v1.0</td><td>gated</td><td class="s"><a href="https://github.com/Agent-Card/ai-catalog">Linux Foundation</a></td></tr>
+<tr><td class="t">Agentic Resource Discovery (ARD)</td><td>Discovery of tools, skills, MCP servers, APIs and agents</td><td class="">Specification; governance by company oversight board</td><td>gated</td><td class="s"><a href="https://agenticresourcediscovery.org/governance/">ARD project</a></td></tr>
+<tr><td class="t">MCP Server Cards (SEP-2127)</td><td>Static metadata describing a remote MCP server's identity and endpoints</td><td class="">Experimental extension</td><td>gated</td><td class="s"><a href="https://github.com/modelcontextprotocol/ext-server-card">MCP / AAIF</a></td></tr>
+<tr><td class="t">IEEE P3931 (ADDR)</td><td>Agent Description, Discovery, and Registry Interoperability</td><td class="">Draft development</td><td>gated</td><td class="s"><a href="https://sagroups.ieee.org/ai-sc/active-pars/">IEEE</a></td></tr>
 </tbody></table>
 <h2 id="c4">4. Commerce &amp; settlement <span class="b p">PARTIAL</span></h2>
 <p class="cn">Several competing de-facto payment protocols; no ratified settlement standard.</p>
@@ -156,6 +164,7 @@
 <tr><td class="t">Agent Memory Model</td><td>2 · Cognition</td><td>Portable short / long-term / episodic memory</td><td>Active: W3C Agent Memory Interop CG</td></tr>
 <tr><td class="t">Agent Communication Protocol</td><td>3 · Interaction</td><td>Web-native agent-to-agent messaging</td><td>Active (de-facto): A2A, MCP, ACP; W3C Agent Protocol CG</td></tr>
 <tr><td class="t">Agent Identity Specification</td><td>3 · Interaction</td><td>Identity / credentials for non-human actors</td><td>Maturing: DID v1.1 CR, VC 2.0 Recs</td></tr>
+<tr><td class="t">Agent Discovery</td><td>3 · Interaction</td><td>Finding agents, tools and their endpoints before invoking them</td><td>Active, several venues, no convergence (added Dec 2026): IETF DAWN WG; DNS-AID draft; AI Catalog; ARD; MCP Server Cards; IEEE P3931</td></tr>
 <tr><td class="t">Delegation &amp; Authority Model</td><td>3 · Interaction</td><td>Scoped, authorised delegation</td><td>Research: authenticated delegation</td></tr>
 <tr><td class="t">Human Oversight Vocabulary</td><td>5 · Oversight</td><td>Human-in-the-loop requirements</td><td>Open; EU AI Act Art. 14 anchor</td></tr>
 <tr><td class="t">Creative-Agent Provenance</td><td>5 · Oversight</td><td>Attribution of agent-generated content</td><td>Largely met: C2PA</td></tr>
@@ -166,7 +175,7 @@
 <div class="changes" id="changelog">
   <h2>Change log</h2>
   <ul>
-    <li><b>9 December 2026.</b> Status changed from "Working Draft" to "Open for consultation"; latest-changes note and this change log added. Content unchanged.</li>
+    <li><b>9 December 2026.</b> Status changed from "Working Draft" to "Open for consultation"; latest-changes note and this change log added. Agent discovery added to section 3 with six efforts, each checked against its source on 9 December 2026, and as a recommended work item; summary for section 3 updated. Other content unchanged.</li>
     <li><b>June 2026.</b> First published, structured by the eight-domain Knowledge Domains taxonomy, with coverage calls and recommended work items.</li>
   </ul>
 </div>

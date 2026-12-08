@@ -30,7 +30,7 @@
   <dt>Refers to</dt><dd><a href="https://w3c-cg.github.io/aikr/landscape/">AI KR CG Agentic AI Standards Landscape Map</a> (version of 9 December 2026, 69 entries) and the <a href="https://frmoretto.github.io/agentic-standards-map/">Agentic Standards Map</a> by Francesco Marinoni Moretto (version 1.8 of 7 December 2026, 66 entries)</dd>
 </dl>
 
-<p>Two public maps now track standards work for AI agents. This note records when the AI KR CG map was started and shared, compares what each map covers and which dimensions each records, and links the two.</p>
+<p>Two public maps now track standards work for AI agents. This note records when the AI KR CG map was started and shared, compares what each map covers and which dimensions each records, offers the AI KR CG layer and openness dimensions for reuse, and links the two maps.</p>
 
 <h2>History of the AI KR CG map</h2>
 <ul>
@@ -76,6 +76,32 @@
   <tr><td>Relations</td><td>Position on a shared grid</td><td>Overlap graph; payment protocol comparison matrix</td></tr>
   <tr><td>Machine-readable output</td><td>No</td><td>JSON and Markdown bundle; calendar</td></tr>
 </table>
+
+<h2>Layer and openness dimensions</h2>
+<p>The AI KR CG map places every effort on two dimensions: the framework layer it works on, and how open it is to participation. The definitions below are the ones used for the placements on the map.</p>
+<table>
+  <tr><th>Layer</th><th>Definition</th></tr>
+  <tr><td>Representation</td><td>How agents, tools, content and data are described: ontologies, vocabularies, data models, tool and capability descriptions.</td></tr>
+  <tr><td>Alignment</td><td>How descriptions from different efforts are related to each other: ontology alignment, crosswalks, mappings between models.</td></tr>
+  <tr><td>Interoperability</td><td>How agents find each other and exchange messages, tasks and calls: discovery, communication protocols, exposure of web functions to agents.</td></tr>
+  <tr><td>Trust</td><td>How a counterparty can rely on an agent and its actions: identity, authorisation and delegation, provenance and evidence, verification, payment assurance.</td></tr>
+  <tr><td>Governance</td><td>Rules and guidance that apply to agents and their use: regulation, public guidance, standards-body frameworks, usage preferences.</td></tr>
+  <tr><td>Openness</td><td>Open: anyone can take part, as in W3C Community Groups, IETF and public-sector publications. Gated: participation depends on membership, a vendor or a closed group.</td></tr>
+</table>
+
+<h3 style="font-size:1em;color:#1d3c5a;margin:1.2em 0 .3em">Coverage by layer</h3>
+<p>The Agentic Standards Map does not use these layers. To compare the two maps, the AI KR CG placed each of its 66 entries on them: entries on both maps take their placement from the AI KR CG map, and the 31 entries found only on the Agentic Standards Map were placed by the AI KR CG for this note. These placements are a starting point, open to correction.</p>
+<table>
+  <tr><th>Layer</th><th>AI KR CG map (69)</th><th>Agentic Standards Map (66, placed by the AI KR CG)</th><th>Content on each map</th></tr>
+  <tr><td>Representation</td><td class="count">15</td><td class="count">13</td><td>Here: agent knowledge representation, ontologies, semantic web base specifications, tool descriptions (MCP, WebMCP, Agent Skills). There: mostly product data (GS1 Digital Link, EPCIS, Web Vocabulary, schema.org, Digital Product Passport standards), with WebMCP and MCP.</td></tr>
+  <tr><td>Alignment</td><td class="count">1</td><td class="count">0</td><td>Here: Autonomous Agents on the Web (hypermedia multi-agent systems). There: none. Few efforts work on relating one model to another; the AI KR CG itself takes this role over the whole map.</td></tr>
+  <tr><td>Interoperability</td><td class="count">18</td><td class="count">20</td><td>Both: discovery and agent protocols (A2A, ANP, ARD, DAWN, DNS-AID, AI Catalog, agentproto, Agentic Web WG). Here also: memory, voice, Web of Things, arbitration. There also: seller-side and advertising protocols, UN Transparency Protocol resolver.</td></tr>
+  <tr><td>Trust</td><td class="count">25</td><td class="count">27</td><td>Both: agent identity, authorisation and delegation (Web Bot Auth, WIMSE, AAuth, AuthZEN, DIF, FIDO, DID). Here also: W3C assurance, provenance and judgement CGs, Verifiable Credentials, Solid. There also: payment and consent schemes (Visa TAP, Mastercard Agent Pay, Verifiable Intent, KYAPay, PACT, EMVCo).</td></tr>
+  <tr><td>Governance</td><td class="count">10</td><td class="count">6</td><td>Here: regulation-facing and public guidance (NIST AI RMF, NIST CAISI, IMDA, Five Eyes, ISO/IEC SC 42, IEEE), AI content disclosure, AIPREF. There: venues and events (AAIF structure and commerce WG, TPAC, W3C/GS1 workshop), Digital Policy WG, AIPREF.</td></tr>
+  <tr><td>Openness</td><td>46 open, 23 gated</td><td>Not recorded</td><td></td></tr>
+</table>
+<p>Both maps concentrate on trust and interoperability. The AI KR CG map adds agent knowledge representation, alignment and the regulatory side of governance; the Agentic Standards Map adds product identity and payment schemes in depth. Alignment is nearly empty on both, and the AI KR CG proposes it as an open gap.</p>
+<p><b>Reuse.</b> The layer and openness dimensions and their definitions are offered for reuse under CC BY 4.0, with attribution to the W3C AI KR Community Group. The Agentic Standards Map, and any other map, is welcome to apply them to its own entries; the placements in this note can serve as a starting point.</p>
 
 <h2>Links between the maps</h2>
 <div class="ask">

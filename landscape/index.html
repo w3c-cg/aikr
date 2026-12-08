@@ -48,6 +48,7 @@
   .changes{font-size:.82em;color:#33404d;margin-top:1em}
   .changes h2{font-size:1em;margin:.2em 0 .3em;color:var(--blue)}
   .changes ul{margin:.2em 0;padding-left:1.2em}
+ .latest{font-size:.86em;background:#f3f0fd;border:1px solid #d6cff5;border-left:5px solid #534AB7;border-radius:6px;padding:.6em .9em;margin:.4em 0 1em}.latest b{color:#534AB7}.latest ul{margin:.3em 0 .1em;padding-left:1.2em}
 </style>
 </head>
 <body>
@@ -63,6 +64,16 @@
   <dt>Editor</dt><dd>W3C AI KR Community Group</dd>
 </dl>
 
+<div class="latest">
+  <b>Latest changes, 9 December 2026.</b>
+  <ul>
+    <li>14 entries added (55 to 69), marked <span class="new">NEW</span>; 4 updated, marked <span class="upd">UPD</span>: DAWN now an active WG, WebMCP draft of 4 December, A2A hosted by AAIF, DID Resolution added.</li>
+    <li>Status changed from "Working Draft" to "Open for consultation".</li>
+    <li>Link added to the Agentic Standards Map for agentic commerce, with a <a href="https://w3c-cg.github.io/aikr/landscape/note-2026-12-09.html">note comparing the two maps</a>; filter added to show this version's changes.</li>
+  </ul>
+  Full history in the <a href="#changelog">change log</a> at the end of the page.
+</div>
+
 <div class="feedback">
   <b>Comments and suggestions welcome.</b> If an effort is missing, misplaced or out of date,
   <a href="https://github.com/w3c-cg/aikr/issues/new?title=%5Blandscape%5D%20">open an issue</a> (please start the title with <code>[landscape]</code>),
@@ -75,7 +86,8 @@
 <div class="related">
   <b>Related map.</b> For agentic commerce in depth (payment protocols, product identity, merchant and checkout protocols, with dated sources for each statement), see the
   <a href="https://frmoretto.github.io/agentic-standards-map/">Agentic Standards Map</a> by Francesco Marinoni Moretto (CC BY 4.0, DOI <a href="https://doi.org/10.5281/zenodo.23357361">10.5281/zenodo.23357361</a>).
-  This map covers the wider agentic AI field by layer and openness, and lists commerce efforts only where they bear on representation, interoperability or trust.
+  This map covers the wider agentic AI field by layer and openness, and lists commerce efforts only where they bear on representation, interoperability or trust; the Agentic Standards Map records status and evidence for each commerce effort. Read together, the two give wider coverage than either alone.
+  See the <a href="https://w3c-cg.github.io/aikr/landscape/note-2026-12-09.html">note of 9 December 2026</a> comparing the two maps.
 </div>
 
 <nav style="font-size:.85em;color:#5a6570;background:#f0f4fa;border:1px solid #cdd9ea;border-radius:6px;padding:.6em .9em;margin:.4em 0 1.2em">
@@ -136,14 +148,14 @@
 
 <p class="note">A sketch for the AI KR CG mapping exercise; placements are indicative. Openness follows the participation model: W3C Community Groups, IETF and public-sector publications are shown as open; vendor-led and membership-based efforts as gated. Full inventory with sources: <a href="https://w3c-cg.github.io/aikr/standards/">Standards Inventory &amp; Gap Analysis</a> · repo file map: <a href="https://w3c-cg.github.io/aikr/map/">w3c-cg.github.io/aikr/map/</a>.</p>
 
-<div class="changes">
+<div class="changes" id="changelog">
   <h2>Change log</h2>
   <ul>
     <li><b>9 December 2026.</b> 14 entries added (55 to 69), 4 entries updated, each checked against its own source in December 2026.
       <br><i>Added, open:</i> IETF Web Bot Auth WG; IETF AUDIT (BoF, not chartered); DNS for AI Discovery (DNS-AID, individual draft); W3C Agentic Web WG (draft charter); OpenID Foundation AAuth WG; OpenID AuthZEN agent drafts (AARP, COAZ); Agent Network Protocol (ANP).
       <br><i>Added, gated:</i> DIF Trusted AI Agents WG (with KYA-OS); FIDO Alliance agentic authentication and payments work; IEEE P3931 (ADDR); AI Catalog (Linux Foundation); MCP Server Cards (experimental extension); Agentic Resource Discovery (ARD); TRACE (Linux Foundation).
       <br><i>Updated:</i> IETF DAWN, now an active working group with an approved charter; WebMCP, Draft Community Group Report of 4 December 2026 defining <code>document.modelContext</code> and <code>registerTool()</code>, and listed as initial input to the draft Agentic Web WG charter (re-check from October closed); A2A, hosted project of the Agentic AI Foundation since August 2026; DID, adds DID Resolution, Candidate Recommendation Draft of 30 November 2026.
-      <br><i>Also:</i> link to the Agentic Standards Map for agentic commerce; badges and a filter to show the entries changed in this version; status label changed from "Working Draft" to "Open for consultation"; list of previous versions.
+      <br><i>Also:</i> link to the Agentic Standards Map for agentic commerce, and a note comparing the two maps (<a href="https://w3c-cg.github.io/aikr/landscape/note-2026-12-09.html">note-2026-12-09.html</a>); badges and a filter to show the entries changed in this version; status label changed from "Working Draft" to "Open for consultation"; list of previous versions.
       <br><i>Considered and not added:</i> W3C Digital Policy WG draft charter (ODRL 3.0), which does not mention agents in its scope.</li>
     <li><b>26 October 2026.</b> 22 entries added (33 to 55): IETF agentproto, DAWN and WIMSE; W3C Agent Conformance and Benchmarking, AI Judgement Event, AI Computed Provenance and Agent-Ready Video CGs and the Web &amp; AI Interest Group; AAIF projects (Agent Skills, Open Responses, AGENTS.md, OpenEnv and OpenSandbox); x402 Foundation, MPP, UCP and ACP; ERC-8004; NIST CAISI, IMDA and Five Eyes guidance; OpenID AI Identity Management CG; IEEE P3833. WebMCP entry marked for re-check. Dates, feedback route and updated reading links added. Announced on public-aikr and public-webagents the same day.</li>
     <li><b>27 June 2026.</b> Revision of the first version: links added to the other AI KR CG pages (index, summary, file map, standards inventory). The repository holding this map was linked on public-aikr in July 2026.</li>

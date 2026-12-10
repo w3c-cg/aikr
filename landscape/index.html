@@ -3,120 +3,280 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI KR CG trust work (w3c-cg/aikr-trust)</title>
+<title>Agentic AI Standards Landscape — Map (Open for consultation)</title>
 <style>
-  :root { --ink:#1a1f2b; --muted:#5a6272; --line:#d9dde4; --accent:#005a9c; --bg:#ffffff; --soft:#f4f6f9; }
-  * { box-sizing: border-box; }
-  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color:var(--ink); background:var(--bg); line-height:1.55; }
-  header { background:var(--accent); color:#fff; padding:2rem 1.25rem 1.6rem; }
-  header .wrap, main { max-width: 860px; margin: 0 auto; }
-  header p { margin:.3rem 0 0; opacity:.92; }
-  header .label { font-size:.82rem; letter-spacing:.06em; text-transform:uppercase; opacity:.85; margin:0 0 .4rem; }
-  h1 { margin:0; font-size:1.7rem; line-height:1.25; }
-  main { padding: 1.5rem 1.25rem 3rem; }
-  h2 { font-size:1.15rem; margin:2rem 0 .6rem; padding-bottom:.3rem; border-bottom:1px solid var(--line); }
-  a { color:var(--accent); }
-  ul { padding-left:1.1rem; margin:.4rem 0; }
-  li { margin:.35rem 0; }
-  li span { color:var(--muted); }
-  .notice { background:var(--soft); border-left:4px solid var(--accent); padding:.9rem 1rem; margin:1rem 0 0; }
-  .open { border:1px solid var(--line); border-radius:6px; padding:.9rem 1rem; margin:.6rem 0; }
-  .open strong a { font-size:1.02rem; }
-  .open p { margin:.3rem 0 0; color:var(--muted); }
-  code { background:var(--soft); padding:.05rem .3rem; border-radius:3px; font-size:.92em; }
-  footer { max-width:860px; margin:0 auto; padding:0 1.25rem 2rem; color:var(--muted); font-size:.9rem; }
+  :root{ --blue:#005a9c; --line:#c3cedb; }
+  body{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.5;color:#1a1a1a;max-width:74em;margin:0 auto;padding:1.6em 1.2em;background:#fff}
+  a{color:var(--blue);text-decoration:none} a:hover{text-decoration:underline}
+  h1{font-size:1.5em;margin:0 0 .1em}
+  .sub{color:#5a6570;font-size:.92em;margin:0 0 .8em}
+  .wd{display:inline-block;background:#fbe9c8;border:1px solid #e3b873;color:#7a4c00;padding:1px 8px;border-radius:4px;font-size:.78em;font-weight:700}
+  .meta{display:grid;grid-template-columns:max-content 1fr;gap:2px 14px;font-size:.85em;color:#33404d;background:#f7f9fb;border:1px solid #dde4ec;border-radius:6px;padding:.6em .9em;margin:.4em 0 .8em}
+  .meta dt{font-weight:600;color:#5a6570} .meta dd{margin:0}
+  .feedback{font-size:.86em;background:#eef7f1;border:1px solid #bfe0cb;border-left:5px solid #1a7f37;border-radius:6px;padding:.6em .9em;margin:.4em 0 1em}
+  .feedback b{color:#1a7f37}
+  .legend{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:.8em;color:#5a6570;margin:.6em 0}
+  .legend b{font-weight:600}
+  .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+  .aikr-band{background:linear-gradient(90deg,#efeefc,#f6f5fe);border:1px solid #cfcbf0;border-left:5px solid #534AB7;border-radius:7px;padding:.55em .9em;margin:.6em 0 .4em;font-size:.9em}
+  .aikr-band b{color:#534AB7}
+  .board-wrap{overflow-x:auto}
+  .board{display:grid;grid-template-columns:84px repeat(5,minmax(120px,1fr));gap:6px;margin-top:.5em;min-width:700px}
+  .hcell{font-size:.74em;font-weight:700;color:var(--blue);text-align:center;padding:4px 2px;text-transform:uppercase;letter-spacing:.02em}
+  .blabel{display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);font-size:.74em;font-weight:700;letter-spacing:.04em;border-radius:6px}
+  .blabel.open{background:#e7f6ec;color:#1a7f37}
+  .blabel.gated{background:#fdecea;color:#b3261e}
+  .cell{min-height:90px;border:1px solid var(--line);border-radius:6px;padding:5px;display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start}
+  .cell.open{background:#f4fbf6}
+  .cell.gated{background:#fef6f5}
+  .chip{font-size:.72em;line-height:1.2;padding:3px 6px;border-radius:5px;border:1px solid;cursor:default;background:#fff;display:inline-flex;align-items:center;gap:3px;max-width:100%}
+  .chip:hover,.chip:focus{filter:brightness(.96);box-shadow:0 1px 4px rgba(0,0,0,.12);outline:none}
+  .w3c{border-color:#1D9E75;color:#0e6b4e} .ietf{border-color:#2D7DD2;color:#1d5a96}
+  .ind{border-color:#D85A30;color:#a8410f} .gov{border-color:#8A8780;color:#5f5d57}
+  .mk{font-size:.85em} .ok{color:#1a7f37} .q{color:#9a6700}
+  .upd{font-size:.75em;font-weight:700;color:#fff;background:#b7791f;border-radius:3px;padding:0 3px;margin-left:2px}
+ .oct{font-size:.72em;font-weight:700;color:#534AB7;background:#efeefc;border:1px solid #cfcbf0;border-radius:3px;padding:0 3px;margin-left:2px}
+ .filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.8em;margin:.5em 0 .2em}
+ .filters button{font:inherit;border:1px solid var(--line);background:#fff;border-radius:5px;padding:3px 9px;cursor:pointer;color:#33404d}
+ .filters button[aria-pressed="true"]{background:#005a9c;border-color:#005a9c;color:#fff}
+ .chip.dim{opacity:.22}
+ .related{font-size:.86em;background:#fff8ec;border:1px solid #f0d9a8;border-left:5px solid #b7791f;border-radius:6px;padding:.6em .9em;margin:.4em 0 1em}
+ .changes li{margin-bottom:.35em}
+ .new{font-size:.75em;font-weight:700;color:#fff;background:#534AB7;border-radius:3px;padding:0 3px;margin-left:2px}
+  #panel{margin-top:.8em;min-height:38px;border:1px solid var(--line);border-radius:6px;background:#f6f9fc;padding:8px 11px;font-size:.84em;color:#5a6570}
+  .note{color:#5a6570;font-size:.8em;margin-top:.8em}
+  .changes{font-size:.82em;color:#33404d;margin-top:1em}
+  .changes h2{font-size:1em;margin:.2em 0 .3em;color:var(--blue)}
+  .changes ul{margin:.2em 0;padding-left:1.2em}
+ .latest{font-size:.86em;background:#f3f0fd;border:1px solid #d6cff5;border-left:5px solid #534AB7;border-radius:6px;padding:.6em .9em;margin:.4em 0 1em}.latest b{color:#534AB7}.latest ul{margin:.3em 0 .1em;padding-left:1.2em}
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <p class="label">W3C AI Knowledge Representation Community Group</p>
-    <h1>Trust work: knowledge representation of trust in AI</h1>
-    <p>This is the new home of the AI KR Community Group trust work.</p>
-  </div>
-</header>
+<h1>Agentic AI Standards Landscape — Map</h1>
+<p class="sub"><span class="wd">OPEN FOR CONSULTATION</span> &nbsp; Each effort placed by framework layer (←→) and openness (open ▲ / gated ▼). Hover or tap a chip for detail. W3C AI KR Community Group.</p>
 
-<main>
-<div class="notice">
-  <p>The <code>trust/</code> folder moved here from <a href="https://github.com/w3c-cg/aikr/tree/main/trust">w3c-cg/aikr</a> with its commit history at the start of December 2026. Updates to the trust work are now made in this repository. The original folder stays in w3c-cg/aikr, unchanged, as the archive.</p>
-  <p>Repository: <a href="https://github.com/w3c-cg/aikr-trust">github.com/w3c-cg/aikr-trust</a>. Co-Leads and Maintainers: Larry Lewis and Nicholas Templeman.</p>
+<dl class="meta">
+  <dt>First published</dt><dd>26 June 2026</dd>
+  <dt>Last updated</dt><dd>9 December 2026</dd>
+  <dt>Previous versions</dt><dd>26 October 2026 · 27 June 2026 · 26 June 2026 (<a href="https://github.com/w3c-cg/aikr/commits/main/landscape/index.html">commit history</a>)</dd>
+  <dt>This version</dt><dd><a href="https://w3c-cg.github.io/aikr/landscape/">https://w3c-cg.github.io/aikr/landscape/</a></dd>
+  <dt>Source folder</dt><dd><a href="https://github.com/w3c-cg/aikr/tree/main/landscape">github.com/w3c-cg/aikr/tree/main/landscape</a></dd>
+  <dt>Editor</dt><dd>W3C AI KR Community Group</dd>
+</dl>
+
+<div class="latest">
+  <b>Latest changes, 9 December 2026.</b>
+  <ul>
+    <li>14 entries added (55 to 69), marked <span class="new">NEW</span>; 4 updated, marked <span class="upd">UPD</span>: DAWN now an active WG, WebMCP draft of 4 December, A2A hosted by AAIF, DID Resolution added.</li>
+    <li>Status changed from "Working Draft" to "Open for consultation".</li>
+    <li>Link added to the Agentic Standards Map for agentic commerce, with a <a href="https://w3c-cg.github.io/aikr/landscape/note-2026-12-09.html">note comparing the two maps</a>; filter added to show this version's changes.</li>
+  </ul>
+  Full history in the <a href="#changelog">change log</a> at the end of the page.
 </div>
 
-<h2>Open for comment</h2>
-<div class="open">
-  <strong><a href="report2026.html">Knowledge Representation of the Trust Layer: draft Community Group Report</a></strong>
-  <p>Summary of the consultation: questions and answers, the proposed vocabulary, conclusions, open items and draft recommendations to W3C. Comments by 16 December 2026. <a href="https://github.com/w3c-cg/aikr-trust/blob/main/report2026.html">Source file</a></p>
+<div class="feedback">
+  <b>Comments and suggestions welcome.</b> If an effort is missing, misplaced or out of date,
+  <a href="https://github.com/w3c-cg/aikr/issues/new?title=%5Blandscape%5D%20">open an issue</a> (please start the title with <code>[landscape]</code>),
+  propose a change to the file in the <a href="https://github.com/w3c-cg/aikr/tree/main/landscape">landscape folder</a>,
+  or write to <a href="mailto:public-aikr@w3.org">public-aikr@w3.org</a>.
+  Contributions to the repository require participation in the
+  <a href="https://www.w3.org/community/aikr/">AI KR Community Group</a> so that the W3C CLA covers them.
 </div>
-<div class="open">
-  <strong><a href="https://github.com/w3c-cg/aikr-trust/blob/main/zerokr.md">Zero-knowledge proofs and knowledge representation of trust</a></strong>
-  <p>Draft note with questions for the community. Comment with <code>[zkkr]</code> in the subject.</p>
+
+<div class="related">
+  <b>Related map.</b> For agentic commerce in depth (payment protocols, product identity, merchant and checkout protocols, with dated sources for each statement), see the
+  <a href="https://frmoretto.github.io/agentic-standards-map/">Agentic Standards Map</a> by Francesco Marinoni Moretto (CC BY 4.0, DOI <a href="https://doi.org/10.5281/zenodo.23357361">10.5281/zenodo.23357361</a>).
+  This map covers the wider agentic AI field by layer and openness, and lists commerce efforts only where they bear on representation, interoperability or trust; the Agentic Standards Map records status and evidence for each commerce effort. Read together, the two give wider coverage than either alone.
+  See the <a href="https://w3c-cg.github.io/aikr/landscape/note-2026-12-09.html">note of 9 December 2026</a> comparing the two maps.
 </div>
 
-<h2>Technical note and task force</h2>
-<ul>
-  <li><a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/kroftrust.md">The Knowledge Representation of the Trust Layer Through the Lens of Digital Identity Chains</a> <span>technical note and working material behind the report</span></li>
-  <li><a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/trust-kr-taskforce.md">Trust KR Task Force</a> <span>draft mission statement and invited co-leads</span></li>
-  <li><a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/17nov26.md">Call of 17 November 2026</a> <span>agenda</span></li>
-</ul>
+<nav style="font-size:.85em;color:#5a6570;background:#f0f4fa;border:1px solid #cdd9ea;border-radius:6px;padding:.6em .9em;margin:.4em 0 1.2em">
+  <strong style="color:#005a9c">AI KR CG &mdash; read together:</strong>
+  <a href="https://w3c-cg.github.io/aikr/">Index</a> &middot;
+  <a href="https://w3c-cg.github.io/aikr/taxonomy/">Taxonomy</a> &middot;
+  <a href="https://w3c-cg.github.io/aikr/VOCAB29June/">Vocabulary</a> &middot;
+  <a href="https://w3c-cg.github.io/aikr/standards/">Standards Inventory &amp; Gap Analysis</a> &middot;
+  <a href="https://w3c-cg.github.io/aikr/map/">File Map</a> &middot;
+  <a href="https://w3c-cg.github.io/aikr/landscape/">Landscape Map</a>
+</nav>
 
-<h2>Vocabulary</h2>
-<ul>
-  <li><a href="trust/krtont.html">KR for Trust Ontology (KRT): term reference</a> <span>every class and property, version 0.2 for discussion</span></li>
-  <li><a href="trust/krt.ttl">krt.ttl</a>, <a href="trust/krt-shapes.ttl">krt-shapes.ttl</a>, <a href="trust/krt-example.ttl">krt-example.ttl</a> <span>ontology, shapes and worked example</span></li>
-  <li><a href="trust/trust-layer-thread-summary.html">Knowledge representation for trust: vocabulary, use cases and working draft</a> <span>shared glossary, use case catalogue, trace and coverage</span></li>
-  <li><a href="trust/Crosswalk.html">Agent trust and identity: vocabulary crosswalk across W3C Community Groups</a></li>
-  <li><a href="trust/Agent_Protocol_Primer.html">Agent Protocol Primer</a> <span>newcomer's guide to the vocabulary of the AI Agent Protocol CG list</span></li>
-</ul>
+<p style="background:#eef6f0;padding:0.6em 0.9em;border:1px solid #b9dcc4;border-radius:6px;margin:.4em 0 1em;font-size:.9em"><b>Trust layer.</b> Trust-layer entries are maintained by the Trust KR Task Force at <a href="https://w3c-cg.github.io/aikr-trust/landscape/">w3c-cg.github.io/aikr-trust/landscape/</a>, which has the current version of that layer.</p>
 
-<h2>Trust record</h2>
-<ul>
-  <li><a href="trust/AI_Agent_Trust_Record.html">AI Agent Trust Record</a> <span>visualiser, one record per agent</span></li>
-  <li><a href="trust/trustvisualiser.html">Agent Trust Record Visualisation</a> <span>draft specification</span></li>
-</ul>
+<div class="legend">
+  <span><b>Cluster:</b></span>
+  <span><span class="sw" style="background:#1D9E75"></span>W3C</span>
+  <span><span class="sw" style="background:#2D7DD2"></span>IETF</span>
+  <span><span class="sw" style="background:#D85A30"></span>Industry</span>
+  <span><span class="sw" style="background:#8A8780"></span>Governance / SDO</span>
+  <span>&nbsp;|&nbsp; <span class="ok">✓</span> verified live · <span class="q">~</span> unconfirmed · <span class="new">NEW</span> added December 2026 · <span class="upd">UPD</span> updated December 2026 · <span class="oct">OCT</span> added October 2026</span>
+</div>
 
-<h2>Protocols and use cases</h2>
-<ul>
-  <li><a href="trust/trustinitiativeexplorer.html">Agent Trust Protocols and Specifications Explorer</a></li>
-  <li><a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/trustusecases.md">Cross-protocol use cases</a> <span>case library</span></li>
-  <li><a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/DIFdelegateauth.md">Note on the DIF Delegated Authority Evaluations</a></li>
-</ul>
+<div class="aikr-band">
+  <b>AI KR CG</b> — the representational / mapping layer <em>over</em> the whole landscape below: it tracks, aligns and exposes these efforts using ontic maps and the AIAO + interoperability framework. <span class="ok">✓</span>
+</div>
 
-<h2>Landscape map</h2>
-<ul>
-  <li><a href="landscape/">Agentic AI Standards Landscape: trust layer</a> <span>trust-layer entries of the AI KR CG landscape map, maintained by the Trust KR Task Force; the <a href="https://w3c-cg.github.io/aikr/landscape/">full map</a> stays in w3c-cg/aikr</span></li>
-</ul>
+<div class="filters" role="group" aria-label="Show entries">
+  <span><b>Show:</b></span>
+  <button type="button" data-f="all" aria-pressed="true">All entries</button>
+  <button type="button" data-f="dec">Changes in this version (December 2026)</button>
+  <button type="button" data-f="oct">Added October 2026</button>
+</div>
+<div class="board-wrap">
+<div class="board" id="board">
+  <div></div>
+  <div class="hcell">Representation</div>
+  <div class="hcell">Alignment</div>
+  <div class="hcell">Interoperability</div>
+  <div class="hcell">Trust</div>
+  <div class="hcell">Governance</div>
 
-<h2>Models and test material</h2>
-<ul>
-  <li><a href="trust/key-evidence-states.html">Key and evidence states</a> <span>illustrated guide</span>, with <a href="https://github.com/w3c-cg/aikr-trust/tree/main/trust/key-evidence-states-v0">runnable test cases (v0)</a></li>
-  <li><a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/comparison-semantics.md">Comparison semantics</a></li>
-  <li><a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/authority-continuity-cases.md">Authority continuity: a formal model and proposed cases</a></li>
-  <li><a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/agent-conformance-reporting-v0.1.md">Agent Conformance Reporting Format, v0.1</a> <span>pointer to the Agent Conformance and Benchmarking CG</span></li>
-</ul>
+  <div class="blabel open">OPEN · web</div>
+  <div class="cell open" id="open-rep"></div>
+  <div class="cell open" id="open-align"></div>
+  <div class="cell open" id="open-interop"></div>
+  <div class="cell open" id="open-trust"></div>
+  <div class="cell open" id="open-gov"></div>
 
-<h2>Trust anchors and terminology</h2>
-<ul>
-  <li><a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/DNS_and_DIDTrustforAgents.md">DNS and DID trust for agents</a></li>
-  <li><a href="trust/dns-dependency-agent-identity-note.html">What the agentic web actually rests on</a> <span>DNS anchoring and the ARIA public surface</span></li>
-  <li><a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/ksk.md">Root KSK rollover, W3C trust groups and AI KR</a></li>
-  <li><a href="trust/aria.html">ARIA terminology disambiguation</a> and the <a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/ariaexplainer.md">plain-language explainer on agent identity and authorization</a></li>
-</ul>
+  <div class="blabel gated">GATED</div>
+  <div class="cell gated" id="gated-rep"></div>
+  <div class="cell gated" id="gated-align"></div>
+  <div class="cell gated" id="gated-interop"></div>
+  <div class="cell gated" id="gated-trust"></div>
+  <div class="cell gated" id="gated-gov"></div>
+</div>
+</div>
 
-<h2>Beyond agents</h2>
-<ul>
-  <li><a href="https://github.com/w3c-cg/aikr-trust/blob/main/trust/trustinai(non_agentic).md">Trust in AI (non-agentic)</a> <span>open for contributions</span></li>
-</ul>
+<div id="panel">Hover or tap a chip to see what each effort is working on and its access model.</div>
 
-<h2>How to contribute</h2>
-<ul>
-  <li>Open an <a href="https://github.com/w3c-cg/aikr-trust/issues">issue</a> or a <a href="https://github.com/w3c-cg/aikr-trust/pulls">pull request</a> on this repository.</li>
-  <li>Post to <a href="mailto:public-aikr@w3.org">public-aikr@w3.org</a> with <code>[trust-kr]</code> in the subject (<a href="https://lists.w3.org/Archives/Public/public-aikr/">archive</a>).</li>
-  <li>Contributions follow the participation requirements of the <a href="https://www.w3.org/community/aikr/">AI KR Community Group</a>: join the group and link your GitHub account to your W3C account so the IPR check passes.</li>
-</ul>
-</main>
+<p class="note">A sketch for the AI KR CG mapping exercise; placements are indicative. Openness follows the participation model: W3C Community Groups, IETF and public-sector publications are shown as open; vendor-led and membership-based efforts as gated. Full inventory with sources: <a href="https://w3c-cg.github.io/aikr/standards/">Standards Inventory &amp; Gap Analysis</a> · repo file map: <a href="https://w3c-cg.github.io/aikr/map/">w3c-cg.github.io/aikr/map/</a>.</p>
 
-<footer>
-  <p>W3C AI Knowledge Representation Community Group. This page is part of the community group's work and is not a W3C Standard.</p>
-</footer>
+<div class="changes" id="changelog">
+  <h2>Change log</h2>
+  <ul>
+    <li><b>9 December 2026.</b> 14 entries added (55 to 69), 4 entries updated, each checked against its own source in December 2026.
+      <br><i>Added, open:</i> IETF Web Bot Auth WG; IETF AUDIT (BoF, not chartered); DNS for AI Discovery (DNS-AID, individual draft); W3C Agentic Web WG (draft charter); OpenID Foundation AAuth WG; OpenID AuthZEN agent drafts (AARP, COAZ); Agent Network Protocol (ANP).
+      <br><i>Added, gated:</i> DIF Trusted AI Agents WG (with KYA-OS); FIDO Alliance agentic authentication and payments work; IEEE P3931 (ADDR); AI Catalog (Linux Foundation); MCP Server Cards (experimental extension); Agentic Resource Discovery (ARD); TRACE (Linux Foundation).
+      <br><i>Updated:</i> IETF DAWN, now an active working group with an approved charter; WebMCP, Draft Community Group Report of 4 December 2026 defining <code>document.modelContext</code> and <code>registerTool()</code>, and listed as initial input to the draft Agentic Web WG charter (re-check from October closed); A2A, hosted project of the Agentic AI Foundation since August 2026; DID, adds DID Resolution, Candidate Recommendation Draft of 30 November 2026.
+      <br><i>Also:</i> link to the Agentic Standards Map for agentic commerce, and a note comparing the two maps (<a href="https://w3c-cg.github.io/aikr/landscape/note-2026-12-09.html">note-2026-12-09.html</a>); badges and a filter to show the entries changed in this version; status label changed from "Working Draft" to "Open for consultation"; list of previous versions.
+      <br><i>Considered and not added:</i> W3C Digital Policy WG draft charter (ODRL 3.0), which does not mention agents in its scope.</li>
+    <li><b>26 October 2026.</b> 22 entries added (33 to 55): IETF agentproto, DAWN and WIMSE; W3C Agent Conformance and Benchmarking, AI Judgement Event, AI Computed Provenance and Agent-Ready Video CGs and the Web &amp; AI Interest Group; AAIF projects (Agent Skills, Open Responses, AGENTS.md, OpenEnv and OpenSandbox); x402 Foundation, MPP, UCP and ACP; ERC-8004; NIST CAISI, IMDA and Five Eyes guidance; OpenID AI Identity Management CG; IEEE P3833. WebMCP entry marked for re-check. Dates, feedback route and updated reading links added. Announced on public-aikr and public-webagents the same day.</li>
+    <li><b>27 June 2026.</b> Revision of the first version: links added to the other AI KR CG pages (index, summary, file map, standards inventory). The repository holding this map was linked on public-aikr in July 2026.</li>
+    <li><b>26 June 2026.</b> First published.</li>
+  </ul>
+</div>
+
+<script>
+(function(){
+  // [label, cluster, band, layer, verified, focus, change]  change: dec = added Dec 2026, upd = updated Dec 2026, oct = added Oct 2026
+  var N=[
+    ["Semantic Agent Comm","w3c","open","rep","ok","Ontology-grounded agent messages (s-agent-comm)"],
+    ["Ontology for Agents (oasis)","w3c","open","rep","ok","Agent/service ontology — aligns w/ AIAO & agonalign"],
+    ["Web Content Browser for Agents","w3c","open","rep","ok","Agent-readable representation of web pages"],
+    ["Procedural Memory KR","w3c","open","rep","ok","KR of procedures / skills"],
+    ["Cognitive AI","w3c","open","rep","ok","Cognitive architectures / primitives"],
+    ["Web ML — WebMCP","w3c","open","rep","ok","Draft Community Group Report (Web Machine Learning CG, 4 December 2026): pages expose tools to agents through document.modelContext and registerTool(). Initial input to Site Capabilities for Agents in the draft Agentic Web WG charter","upd"],
+    ["Agent-Ready Video","w3c","open","rep","ok","Making relevant video segments findable and playable by agents, with creator credit","oct"],
+    ["RDF & SPARQL","w3c","open","rep","q","Graph data model + query (base)"],
+    ["SHACL (Data Shapes)","w3c","open","rep","ok","Shapes, constraints, validation"],
+
+    ["Autonomous Agents on the Web","w3c","open","align","ok","Hypermedia multi-agent systems (HMAS)"],
+
+    ["AI Agent Protocol","w3c","open","interop","ok","Protocol(s) for agent interaction"],
+    ["A2WF","w3c","open","interop","ok","Agent-to-Web framework"],
+    ["Agentic Arbitration","w3c","open","interop","ok","Dispute / arbitration between agents"],
+    ["AI Agent Memory Interop","w3c","open","interop","ok","Portable agent memory / state"],
+    ["Voice Interaction","w3c","open","interop","ok","Voice UI controls, dialogue — voiceAI"],
+    ["Web of Things","w3c","open","interop","ok","Thing Description: properties/actions/events"],
+    ["IETF agentproto WG","ietf","open","interop","ok","Agent Communication Protocols WG (active). Agentic dialog management protocol, reference architecture, use cases. Names MCP and A2A as application layers it does not change","oct"],
+    ["IETF DAWN WG","ietf","open","interop","ok","Discovery of Agents With Names: active working group, charter-ietf-dawn-01 approved. Minimum public discovery information about agents and other AI resources, for initial discovery only","upd"],
+    ["DNS-AID (individual draft)","ietf","open","interop","ok","DNS for AI Discovery: publish agents in DNS with SVCB, DNSSEC and DANE so other agents can find them. Individual draft, not adopted by a WG","dec"],
+    ["W3C Agentic Web WG (draft charter)","w3c","open","interop","ok","Proposed WG on how pages and web apps expose functionality to agents and how browsers give agents access, with the user informed and in control. Lists IETF webbotauth for coordination","dec"],
+    ["Agent Network Protocol (ANP)","ind","open","interop","ok","Open-source agent communication protocol, ANP 1.2 specification set; Apache-2.0, community-run","dec"],
+
+    ["AIVS","w3c","open","trust","ok","Agentic integrity verification (cf. Sanctuary)"],
+    ["Agent Declaration & Assurance","w3c","open","trust","ok","Capability / assurance manifests"],
+    ["Agent Identity Registry","w3c","open","trust","ok","Agent identity registration/resolution"],
+    ["Agent Trust Protocol","w3c","open","trust","ok","Trust signals / handshake"],
+    ["Agent Conformance & Benchmarking","w3c","open","trust","ok","Open, reproducible methods for measuring conformance of agents to identity, protocol, memory and proof specifications","oct"],
+    ["AI Judgement Event","w3c","open","trust","ok","Recording, transferring and verifying responsibility; cryptographic receipts for AI-mediated decisions","oct"],
+    ["AI Computed Provenance","w3c","open","trust","ok","Machine-checked, cryptographically founded record of how each fact in AI-assisted research is known","oct"],
+    ["Verifiable Credentials","w3c","open","trust","ok","Issuer · holder · verifier; proofs"],
+    ["DID · DID Resolution","w3c","open","trust","ok","Decentralized identifiers; DID Resolution v1 is a Candidate Recommendation Draft (DID WG, 30 November 2026)","upd"],
+    ["Solid","w3c","open","trust","ok","Pods; data sovereignty"],
+    ["IETF draft-stone-vcap/atep/aivs","ietf","open","trust","ok","Escrow, reputation, proof — cite AI KR CG TN"],
+    ["IETF WIMSE","ietf","open","trust","ok","Workload identity WG (chartered 2024); current home for agent identity drafts, none yet adopted","oct"],
+    ["IETF Web Bot Auth WG","ietf","open","trust","ok","Cryptographic authentication of automated clients to websites, and information about their operators (active WG)","dec"],
+    ["IETF AUDIT (BoF)","ietf","open","trust","ok","Agent Use of Delegation and Interaction Traceability; BoF stage, not chartered","dec"],
+    ["OpenID AAuth WG","gov","open","trust","ok","How an agent proves who it is and who it acts for, and obtains and uses authorization across trust domains. Contribution agreement required; first meeting 30 November 2026","dec"],
+    ["OpenID AuthZEN agent drafts","gov","open","trust","ok","Working Group Drafts AARP (request and approval prerequisites) and COAZ (authorization of MCP tools), adopted June 2026","dec"],
+    ["ERC-8004","ind","open","trust","ok","Ethereum Draft EIP for agent registries; mainnet reference deployments since January 2026","oct"],
+    ["OpenID AI Identity Mgmt CG","gov","open","trust","q","Use cases, terminology and gaps for agent identity; protocol work out of scope. Access model to be confirmed","oct"],
+
+    ["AI Content Disclosure","w3c","open","gov","ok","Provenance / disclosure of AI content"],
+    ["W3C Web & AI IG","w3c","open","gov","ok","Interest Group forum on how AI intersects with Web technologies; chartered to November 2027 (public-webai)","oct"],
+    ["IETF AIPREF","ietf","open","gov","ok","AI content-usage preferences"],
+    ["NIST AI RMF","gov","open","gov","q","Govern · Map · Measure · Manage (open gov pub)"],
+    ["NIST CAISI Agent Standards","gov","open","gov","ok","AI Agent Standards Initiative (February 2026); NCCoE agent identity and authorization concept paper; agent overlays to SP 800-53 in development","oct"],
+    ["IMDA Agentic AI Framework","gov","open","gov","ok","Singapore Model AI Governance Framework for Agentic AI","oct"],
+    ["Five Eyes agentic guidance","gov","open","gov","ok","Careful Adoption of Agentic AI Services (CISA, NSA and partners)","oct"],
+
+    ["MCP","ind","gated","rep","ok","Tools/resources/prompts — Anthropic→LF (AAIF)"],
+    ["Microsoft NLWeb","ind","gated","rep","q","Natural-language endpoints over sites"],
+    ["Agent Skills (AAIF)","ind","gated","rep","ok","Open format packaging instructions, scripts and resources that agents load on demand","oct"],
+    ["AGENTS.md (AAIF)","ind","gated","rep","ok","One of the three AAIF launch projects, with MCP and goose","oct"],
+    ["OpenEnv · OpenSandbox (AAIF)","ind","gated","rep","ok","RL environment framework and hub; sandbox runtime for AI applications","oct"],
+    ["MCP Server Cards","ind","gated","rep","ok","Static JSON metadata describing a remote MCP server's identity and endpoints (SEP-2127); experimental extension","dec"],
+
+    ["A2A","ind","gated","interop","ok","Agent Cards; task lifecycle. Hosted project of the Agentic AI Foundation (Linux Foundation) since August 2026","upd"],
+    ["AGNTCY","ind","gated","interop","q","Agent directory · identity · observability (LF)"],
+    ["Open Responses (AAIF)","ind","gated","interop","ok","Open spec for interoperable LLM interfaces across providers","oct"],
+    ["Google UCP","ind","gated","interop","ok","Universal Commerce Protocol: discovery to checkout to order management; aligns with AP2, reachable via A2A or MCP","oct"],
+    ["AI Catalog (LF)","ind","gated","interop","ok","Nestable JSON container for discovering MCP servers, A2A agent cards and other AI artifacts; v0.9, release candidate for v1.0","dec"],
+    ["Agentic Resource Discovery (ARD)","ind","gated","interop","ok","Discovery of tools, skills, MCP servers, APIs and agents; oversight board of Google, Hugging Face, Microsoft, Amazon and Cisco","dec"],
+
+    ["Google AP2","ind","gated","trust","ok","Agent payments: mandates, settlement — conduit"],
+    ["ACP (Agentic Commerce)","ind","gated","trust","ok","Agentic Commerce Protocol (Stripe, OpenAI, Meta); Apache-2.0","oct"],
+    ["x402 Foundation","ind","gated","trust","ok","HTTP-native payments for agents and APIs; Linux Foundation body since July 2026","oct"],
+    ["MPP (Stripe · Tempo)","ind","gated","trust","ok","Machine Payments Protocol: HTTP 402 challenge, agent pays, receives receipt","oct"],
+    ["TRACE (LF)","ind","gated","trust","ok","Portable, signed runtime evidence about agent runs, verifiable offline; v0.2 developer preview, Linux Foundation series","dec"],
+    ["DIF Trusted AI Agents WG","gov","gated","trust","ok","Interoperable stack for trustworthy agents; Delegated Authority and KYA-OS task forces. DIF membership required","dec"],
+    ["FIDO agentic authentication","gov","gated","trust","q","Agentic Authentication and Payments technical working groups (April 2026); AP2 and Verifiable Intent contributed. Access model to be confirmed","dec"],
+
+    ["ISO/IEC SC 42","gov","gated","gov","q","AI vocabulary, risk, management systems"],
+    ["IEEE 7003 / P7000","gov","gated","gov","q","Algorithmic bias & ethics (membership)"],
+    ["IEEE P3833","gov","gated","gov","ok","Framework for proactive AI agents with multimodal HCI (active PAR)","oct"],
+    ["IEEE P3931 (ADDR)","gov","gated","interop","ok","Agent Description, Discovery, and Registry Interoperability; draft development","dec"]
+
+  ];
+  var panel=document.getElementById('panel');
+  function show(n){
+    panel.innerHTML='<b style="color:#1a1a1a">'+n[0]+'</b> &nbsp;'+n[5]+
+      (n[6]==='dec'?' &nbsp;<i>Added December 2026.</i>':n[6]==='upd'?' &nbsp;<i>Updated December 2026.</i>':n[6]==='oct'?' &nbsp;<i>Added October 2026.</i>':'')+
+      ' &nbsp;<span style="color:'+(n[2]==='open'?'#1a7f37':'#b3261e')+'">['+(n[2]==='open'?'open · web':'gated')+']</span>';
+  }
+  N.forEach(function(n){
+    var cell=document.getElementById(n[2]+"-"+n[3]); if(!cell) return;
+    var c=document.createElement('span');
+    c.className="chip "+({w3c:'w3c',ietf:'ietf',ind:'ind',gov:'gov'}[n[1]]);
+    c.tabIndex=0;
+    c.innerHTML='<span class="mk '+n[4]+'">'+(n[4]==='ok'?'✓':'~')+'</span>'+n[0].replace(/&/g,'&amp;')+({dec:'<span class="new">NEW</span>',upd:'<span class="upd">UPD</span>',oct:'<span class="oct">OCT</span>'}[n[6]]||'');
+    c.addEventListener('mouseenter',function(){show(n);});
+    c.addEventListener('focus',function(){show(n);});
+    c.addEventListener('click',function(){show(n);});
+    c.setAttribute('data-ch',n[6]||'');
+    cell.appendChild(c);
+  });
+  var btns=document.querySelectorAll('.filters button');
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var f=b.getAttribute('data-f');
+    btns.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false');});
+    document.querySelectorAll('.chip').forEach(function(ch){
+      var d=ch.getAttribute('data-ch');
+      var on=f==='all'||(f==='dec'&&(d==='dec'||d==='upd'))||(f==='oct'&&d==='oct');
+      ch.classList.toggle('dim',!on);
+    });
+  });});
+})();
+</script>
 </body>
 </html>

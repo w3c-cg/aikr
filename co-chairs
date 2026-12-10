@@ -25,3 +25,59 @@ Work items:
 
  Alignment work identifies where representations agree, differ or need more work, and does not promote a particular implementation or protocol.
 
+
+NICHOLAS TEMPLEMAN, AI KR TRUST CO-CHAIR
+PROPOSED DURATION: until November 2027, can be extended  mandate can be updated within Trust 
+
+Nicholas covers vocabulary and repository upkeep: defining trust states in plain language, keeping the trust folder and the vocabulary files consistent, and running the mechanics of the repository. He defined his own task in writing on 23 November and has delivered against it since.
+
+Affiliation as stated. Council of AI (CSOAI). He discloses AI assistance in drafting and states that he answers for the output.
+
+Work items, and where he stated each:
+
+- Trust-state vocabulary. Co-lead. For each state in Kenne Ives's test set, a plain name and a short definition readable without a technical background, traced to its KRT term, proposing a term where KRT has none. (23 Nov)
+
+- Consistency checks. Checks the trust folder against the vocabulary files and reports to the list, repeating the check whenever either changes. (23 Nov)
+
+- Correction handling. Takes review findings into a corrected version and says what changed, as with v0.1 after Kenne's review. (1 Dec)
+
+- Repository mechanics. Merged the trust folder into aikr-trust with full history and a passing IPR check; coordinates re-opening of carried-over pull requests; repoints links; keeps the KRT namespace unchanged. (1 Dec)
+
+- Contributor credit. Names the work each change leans on, by contributor and message. (25 Nov)
+
+- Filing discipline. Puts surviving changes in as issues titled by KRT term, then as one pull request. (25 Nov)
+
+His working rule, stated on 25 November, is that the group may accept, change or drop any of his drafts. That rule holds under this mandate.
+
+Proposed, beyond what he has written. Maintaining the group's published vocabulary beyond the trust work, and carrying the same plain-language method into other KR vocabularies the group adopts.
+
+
+SHARED RESPONSIBILITIES
+
+Both co-chairs carry four duties that come with the role rather than with either workstream.
+
+1. Keep the group's work inside the CG's mission, and say so on the list when a contribution falls outside it.
+
+2. Answer new participants and route their contributions to an issue, a pull request or a work item.
+
+3. Report to the group roughly once a quarter on what has moved, what is open and what needs a decision.
+
+4. Leave decisions that bind the group, such as adopting a specification or publishing a report, to a list consultation rather than settling them between chairs.
+
+Neither co-chair speaks for the group without a list thread behind the position. Where a co-chair also chairs or leads elsewhere, the other co-chair or the Chair reviews material touching that other body.
+
+
+CO-CHAIRING PROTOCOL
+
+Decisions. Anything that binds the group goes to the list with a stated closing date. A co-chair may decide process matters alone: review order, meeting dates, issue triage, which pull request goes first. Editorial decisions on a document stay with its named editor.
+
+Communication. Work is discussed on public-aikr so that participants who cannot attend calls can follow it. Off-list mail between chairs settles logistics only, and anything affecting the group's direction returns to the list.
+
+Alignment. Each co-chair works to the mandate accepted here. Work that falls outside it is raised with the Chair before it is started.
+
+Conflicts of interest. A co-chair who chairs, leads or sells into another body states that affiliation when contributing on a topic touching it, and does not act as sole reviewer of its material. Larry's practice of signing in an individual capacity meets this, and the same applies to Nicholas on Council of AI material.
+
+Repository access. Co-chairs have write access to the trust repository for edits, merges and issue management. Every commit carries a note saying what changed and why, and merges to a document still follow a review by someone other than the author.
+
+AI assistance. AI assistance is considered default, and each participant takes responsibility for what they contribute under their own name.
+

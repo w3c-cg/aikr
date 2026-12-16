@@ -20,7 +20,7 @@ A good software demonstration should not merely show that a piece of software ru
 
 **9. Reproducibility:** Provide access to the necessary software, data, configuration and instructions to enable independent replication of the demonstrated results.
 
-**10. Transparency and limitations:** Distinguish implemented functionality from simulated, mocked or illustrative behaviour, and disclose relevant limitations.
+**10. Transparency and limitations:** Distinguish implemented functionality from simulated, mocked or illustrative behaviour, and disclose relevant limitations.  Where any part of a demonstration, or of material derived from it, was generated with an LLM or from a source note supplied as a prompt, state that provenance explicitly; a demonstration whose provenance, mocked behaviour, or reproducibility material cannot be checked is not yet evaluable, rather than passed by default.
 
 **11. Diagrams and visual explanations:** Use clear, labelled diagrams throughout to illustrate concepts, architecture, workflows, data flows and results. Explain symbols and provide text equivalents where appropriate.
 
